@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 757fca622034f114aa0dd61b0c401f2a, type: 3}
   m_Name: Hard Enemy
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDataSO
-  _lookaheadDepth: 6
+  _lookaheadDepth: 9
   _mistakeChance: 0.2
   _hasPowers: 1
   _powerUps:
