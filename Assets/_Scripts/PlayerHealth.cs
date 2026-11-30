@@ -6,10 +6,11 @@ using UnityEngine.UI;
 public class PlayerHealth : MonoBehaviour
 {
     [SerializeField] private float _maxPlayerHealth = 100f;
-    [SerializeField] private float _defense;
+    [SerializeField] private float _defence;
     [SerializeField] private Image _playerHealthbarImage;
+    [SerializeField] private Image _defencebarImage;
     private float _currentPlayerHealth;
-    public float Defense => _defense;
+    public float Defence => _defence;
     public float CurrentHealth => _currentPlayerHealth;
 
     GameController _gameController;
@@ -22,18 +23,19 @@ public class PlayerHealth : MonoBehaviour
     void Update()
     {
         HealthBarUpdate();
+        DefenceBarUpdate();
     }
 
     public void AddDefense(float amount)
     {
         if (amount <= 0) return;
-        _defense += amount;
-        Debug.Log($"Defense +{amount}, now {_defense}");
+        _defence += amount;
+        Debug.Log($"Defense +{amount}, now {_defence}");
     }
 
     public void ResetDefense()
     {
-        _defense = 0;
+        _defence = 0;
     }
 
     public void ResetHealth()
@@ -44,8 +46,8 @@ public class PlayerHealth : MonoBehaviour
 
     public void TakeDamage(float damage)
     {
-        float absorbed = Mathf.Min(_defense, damage);
-        _defense -= absorbed;
+        float absorbed = Mathf.Min(_defence, damage);
+        _defence -= absorbed;
         damage -= absorbed;
 
         if (damage <= 0) return;
@@ -71,6 +73,12 @@ public class PlayerHealth : MonoBehaviour
     private void Die()
     {
         Debug.Log("Player has died.");
+    }
+
+    void DefenceBarUpdate()
+    {
+        float target = (float)_defence / _maxPlayerHealth;
+        _defencebarImage.fillAmount = Mathf.Lerp(_defencebarImage.fillAmount, target, 5f * Time.deltaTime);
     }
 
     void HealthBarUpdate()

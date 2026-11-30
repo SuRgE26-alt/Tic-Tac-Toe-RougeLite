@@ -1,0 +1,312 @@
+fileFormatVersion: 2
+guid: eed9ce73533352c4f884175ff78003d8
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 794611519210315985
+    second: health 2_0
+  - first:
+      213: 8630490354054064996
+    second: health 2_1
+  - first:
+      213: -7103509657321487160
+    second: health 2_2
+  - first:
+      213: 4430210428151485452
+    second: health 2_3
+  - first:
+      213: 3707583020630077831
+    second: health 2_4
+  - first:
+      213: -1916915000940910270
+    second: health 2_5
+  - first:
+      213: -7261697167017639342
+    second: health 2_6
+  - first:
+      213: 4138719509027212639
+    second: health 2_7
+  - first:
+      213: 7930818491418460623
+    second: health 2_8
+  - first:
+      213: 222035761162428370
+    second: health 2_9
+  - first:
+      213: 1504512981064353836
+    second: health 2_10
+  - first:
+      213: 1047471240854123475
+    second: health 2_11
+  - first:
+      213: 6980807038116700334
+    second: health 2_12
+  - first:
+      213: -505137842712569734
+    second: health 2_13
+  - first:
+      213: -5941594990938000396
+    second: health 2_14
+  - first:
+      213: 2003260145354401454
+    second: health 2_15
+  - first:
+      213: 4566337517273327455
+    second: health 2_16
+  - first:
+      213: 8858019316483796413
+    second: health 2_17
+  - first:
+      213: 6297524046282229804
+    second: health 2_18
+  - first:
+      213: -2666568825150258046
+    second: health 2_19
+  - first:
+      213: 4866561816672736017
+    second: health 2_20
+  - first:
+      213: 2536277494457753202
+    second: health 2_21
+  - first:
+      213: -4001477081730545917
+    second: health 2_22
+  - first:
+      213: 6053214634259362974
+    second: health 2_23
+  - first:
+      213: 8710051885436858075
+    second: health 2_24
+  - first:
+      213: -5129709273385095230
+    second: health 2_25
+  - first:
+      213: 4860267912246713023
+    second: health 2_26
+  - first:
+      213: 3008954772700297879
+    second: health 2_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: health 2_0
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 260
+        width: 762
+        height: 627
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d0e6f877f6070b00800000000000000
+      internalID: 794611519210315985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: health 2_1
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 39
+        width: 407
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46be3de2049a5c770800000000000000
+      internalID: 8630490354054064996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 10eee00585d4af842a06673d0dd787c8
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      health 2_0: 794611519210315985
+      health 2_1: 8630490354054064996
+      health 2_10: 1504512981064353836
+      health 2_11: 1047471240854123475
+      health 2_12: 6980807038116700334
+      health 2_13: -505137842712569734
+      health 2_14: -5941594990938000396
+      health 2_15: 2003260145354401454
+      health 2_16: 4566337517273327455
+      health 2_17: 8858019316483796413
+      health 2_18: 6297524046282229804
+      health 2_19: -2666568825150258046
+      health 2_2: -7103509657321487160
+      health 2_20: 4866561816672736017
+      health 2_21: 2536277494457753202
+      health 2_22: -4001477081730545917
+      health 2_23: 6053214634259362974
+      health 2_24: 8710051885436858075
+      health 2_25: -5129709273385095230
+      health 2_26: 4860267912246713023
+      health 2_27: 3008954772700297879
+      health 2_3: 4430210428151485452
+      health 2_4: 3707583020630077831
+      health 2_5: -1916915000940910270
+      health 2_6: -7261697167017639342
+      health 2_7: 4138719509027212639
+      health 2_8: 7930818491418460623
+      health 2_9: 222035761162428370
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

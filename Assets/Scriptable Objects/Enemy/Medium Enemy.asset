@@ -13,4 +13,8 @@ MonoBehaviour:
   m_Name: Medium Enemy
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDataSO
   _lookaheadDepth: 4
-  _mistackeChance: 0.15
+  _mistakeChance: 0.3
+  _hasPowers: 0
+  _powerUps: []
+  _coinReward: 20
+  _healReward: 15

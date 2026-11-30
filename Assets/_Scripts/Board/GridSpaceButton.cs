@@ -1,4 +1,6 @@
+using System;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -24,8 +26,21 @@ public class GridSpaceButton : MonoBehaviour
 
     private void Awake()
     {
-        if(_tileImage != null && _tileProperty != null)
-            _tileImage.sprite = _tileProperty._tileSprite;
+        RefreshTileImage();
+    }
+
+    public void SetTile(TilesSO tile)
+    {
+        _tileProperty = tile;
+        RefreshTileImage();
+    }
+
+    void RefreshTileImage()
+    {
+        if (_tileImage == null || _tileProperty == null) return;
+
+        _tileImage.sprite = _tileProperty._tileSprite;
+        _tileImage.color = _tileProperty._tileSpriteColor;
     }
 
     void CheckAIInput()
@@ -79,7 +94,9 @@ public class GridSpaceButton : MonoBehaviour
         _button.interactable = false;
 
         if (nullified) Debug.Log($"{side}: tile effect has been nullified on cell {_cellIndex}");
-        ActivteTile(side);
+
+        else
+            ActivteTile(side);
         _gameController.EndTurn();
     }
 
@@ -89,26 +106,33 @@ public class GridSpaceButton : MonoBehaviour
 
         switch (_tileProperty._tileType)
         {
-            case TileType.Damage:
+            case TileType.Damage: //give damage opponent
                 Debug.Log($"{side} Damage tile activated!");
                 if(side == _gameController.GetPlayerSide())
                     _gameController._enemyHealth.TakeDamage(_tileProperty._attackTileDamage * multiplier);
                 else
                     _gameController._playerHealth.TakeDamage(_tileProperty._attackTileDamage * multiplier);
                 break;
-            case TileType.Shield:
+            case TileType.Shield: //add sheild to self
                 Debug.Log($"{side} Shield tile activated!");
                 if (side == _gameController.GetPlayerSide())
-                    _gameController._enemyHealth.AddDefense(_tileProperty._attackTileDamage * multiplier);
-                else
                     _gameController._playerHealth.AddDefense(_tileProperty._attackTileDamage * multiplier);
+                else
+                    _gameController._enemyHealth.AddDefense(_tileProperty._attackTileDamage * multiplier);
                 break;
-            case TileType.Heal:
+            case TileType.Heal: //heal self
                 Debug.Log($"{side} Heal tile activated!");
                 if (side == _gameController.GetPlayerSide())
-                    _gameController._enemyHealth.Heal(_tileProperty._attackTileDamage * multiplier);
-                else
                     _gameController._playerHealth.Heal(_tileProperty._attackTileDamage * multiplier);
+                else
+                    _gameController._enemyHealth.Heal(_tileProperty._attackTileDamage * multiplier);
+                break;
+            case TileType.Gold: //heal self
+                Debug.Log($"{side} Heal tile activated!");
+                if (side == _gameController.GetPlayerSide())
+                    CoinManager.Instance.AddCoins(_tileProperty._coinAddition * Convert.ToInt32(multiplier));
+                else
+                    CoinManager.Instance.RemoveCoins(_tileProperty._coinAddition * Convert.ToInt32(multiplier));
                 break;
             case TileType.None:
                 //Debug.Log($"{side} No special effect.");

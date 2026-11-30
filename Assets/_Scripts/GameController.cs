@@ -34,7 +34,6 @@ public enum EncounterResult { Won, Lost, Draw }
 
 public class GameController : MonoBehaviour
 {
-
     [SerializeField] private TicTacToeBoard[] _boards; //boards, 9 should be added
     [SerializeField] private EnemyAi _enemyAi;
     [SerializeField] private BoardsView _boardsView;
@@ -132,6 +131,22 @@ public class GameController : MonoBehaviour
         _rewardPanel.SetActive(false);
         _playerPanel._text.text = "";
         _enemyPanel._text.text = "";
+    }
+
+    void Start()
+    {
+        ApplyLayoutRotation();
+    }
+
+    public void ApplyLayoutRotation()
+    {
+        if (LayoutManager.Instance == null) return;
+
+        for (int i = 0; i < _boards.Length; i++)
+        {
+            BoardLayoutSO layout = LayoutManager.Instance.GetLayoutForBoard(i);
+            if (layout != null) _boards[i].ApplyLayout(layout);
+        }
     }
 
     private IEnumerator AiTurnCoroutine()
@@ -346,6 +361,7 @@ public class GameController : MonoBehaviour
         yield return _boardsView.ZoomToBoard(_activeIndex);
         yield return CastPowerCoroutine();
         StartNextBoard();
+        _seamLineOverlay.Clear();
     }
 
     void StartNextBoard()
@@ -441,12 +457,7 @@ public class GameController : MonoBehaviour
         EncounterResult result = GetEncounterResult();
 
         _lastResult = result;
-        if (result == EncounterResult.Lost)
-        {
-            _deathPanel.SetActive(true);
-            PlayerProgress.Clear();
-            Map.MapManager.ClearSavedMap();
-        }
+        if (result == EncounterResult.Lost) ResetRun();
 
         if (result == EncounterResult.Won)
         {
@@ -503,6 +514,16 @@ public class GameController : MonoBehaviour
         _resultText.text = value;
     }
 
+    void ResetRun()
+    {
+        PlayerProgress.Clear();
+        Map.MapManager.ClearSavedMap();
+
+        if (CoinManager.Instance != null) CoinManager.Instance.ResetCoins();
+        if (RelicManager.Instance != null) RelicManager.Instance.ResetRelics();
+        if (LayoutManager.Instance != null) LayoutManager.Instance.ResetToDefault();
+    }
+
     public void RestartGame()
     {
         StopAllCoroutines();
@@ -530,6 +551,7 @@ public class GameController : MonoBehaviour
 
         ClearBlocks();
         ResetMultipliers();
+        ApplyLayoutRotation();
 
         _resultPanel.SetActive(false);
         _startInfo.SetActive(true);

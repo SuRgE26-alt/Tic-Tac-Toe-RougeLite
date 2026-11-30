@@ -15,7 +15,7 @@ MonoBehaviour:
   _displayName: Shield
   _description: 'Gives 10 shield if the player plays first '
   _icon: {fileID: 21300000, guid: d02ac31126cfd4b408a2ab6d8ff409d6, type: 3}
-  _price: 20
+  _price: 40
   _trigger: 1
   _condition: 1
   _effect: 0

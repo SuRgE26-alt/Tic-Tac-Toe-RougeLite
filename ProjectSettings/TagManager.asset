@@ -50,5 +50,8 @@ TagManager:
   - name: Above Effect UI
     uniqueID: 3034025889
     locked: 0
+  - name: OneAboveAllText
+    uniqueID: 1283431531
+    locked: 0
   m_RenderingLayers:
   - Default

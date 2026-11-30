@@ -10,8 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3dd8311de861b2d438958c4523cbae02, type: 3}
-  m_Name: Heal TileSO
+  m_Name: Damage Tile
   m_EditorClassIdentifier: Assembly-CSharp::TilesSO
-  _tileType: 2
-  _tileSprite: {fileID: 3413224983464383262, guid: 9046348c28ac2c049bfdb1f00b1b3cbe, type: 3}
-  _attackTileDamage: 0
+  _tileType: 0
+  _tileSprite: {fileID: -3753825769889500098, guid: 03e0535b51c33854bbad00de7539f61e, type: 3}
+  _tileSpriteColor: {r: 0.76470596, g: 0.20392159, b: 0.20392159, a: 1}
+  _attackTileDamage: 10

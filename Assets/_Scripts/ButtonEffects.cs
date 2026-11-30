@@ -1,8 +1,10 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class ButtonEnlarger : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class ButtonEffects : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
+    public GameObject _descriptionPanel;
+
     public float _buttonSizeMultiplier = 1.3f;
 
     private Vector2 _originalSize;
@@ -17,10 +19,14 @@ public class ButtonEnlarger : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     public void OnPointerEnter(PointerEventData eventData)
     {
         _rectTransform.localScale = _originalSize * _buttonSizeMultiplier;
+        if (_descriptionPanel != null)
+            _descriptionPanel.SetActive(true);
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
         _rectTransform.localScale = _originalSize;
+        if (_descriptionPanel != null)
+            _descriptionPanel.SetActive(false);
     }
 }

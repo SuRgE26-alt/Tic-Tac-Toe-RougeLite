@@ -10,8 +10,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3dd8311de861b2d438958c4523cbae02, type: 3}
-  m_Name: Shield TileSO
+  m_Name: None Tile
   m_EditorClassIdentifier: Assembly-CSharp::TilesSO
-  _tileType: 1
-  _tileSprite: {fileID: -3319338819442472883, guid: 440fa0fbe1626f74fbba90c0ed6bd27b, type: 3}
+  _tileType: 3
+  _tileSprite: {fileID: 10917, guid: 0000000000000000f000000000000000, type: 0}
   _attackTileDamage: 0

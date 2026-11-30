@@ -4,14 +4,12 @@ using UnityEngine.UI;
 
 public class EnemyHealth : MonoBehaviour
 {
-    [ContextMenu("Test: Set health to 1")]
-    void TestSetLow() { TakeDamage(CurrentHealth - 1); }
-
-    [SerializeField] private float _maxEnemyHealth = 100;
-    [SerializeField] private float _defense;
+    [SerializeField] private float _maxEnemyHealth;
+    [SerializeField] private float _defence;
     [SerializeField] private Image _enemyHealthbarImage;
+    [SerializeField] private Image _enemyDefencebarImage;
     private float _currentEnemyHealth;
-    public float Defense => _defense;
+    public float Defence => _defence;
     public float CurrentHealth => _currentEnemyHealth;
 
     void Start()
@@ -22,18 +20,19 @@ public class EnemyHealth : MonoBehaviour
     void Update()
     {
         HealthBarUpdate();
+        DefenceBarUpdate();
     }
 
     public void AddDefense(float amount)
     {
         if (amount <= 0) return;
-        _defense += amount;
-        Debug.Log($"Defense +{amount}, now {_defense}");
+        _defence += amount;
+        Debug.Log($"Defense +{amount}, now {_defence}");
     }
 
     public void ResetDefense()
     {
-        _defense = 0;
+        _defence = 0;
     }
 
     public void ResetHealth()
@@ -43,8 +42,8 @@ public class EnemyHealth : MonoBehaviour
 
     public void TakeDamage(float damage)
     {
-        float absorbed = Mathf.Min(_defense, damage);
-        _defense -= absorbed;
+        float absorbed = Mathf.Min(_defence, damage);
+        _defence -= absorbed;
         damage -= absorbed;
 
         if (damage <= 0) return;
@@ -63,6 +62,12 @@ public class EnemyHealth : MonoBehaviour
         if (amount <= 0) return;
         _currentEnemyHealth = Mathf.Min(_currentEnemyHealth + amount, _maxEnemyHealth);
         Debug.Log($"Healed {amount}, now {_currentEnemyHealth}/{_maxEnemyHealth}");
+    }
+
+    void DefenceBarUpdate()
+    {
+        float target = (float)_defence / _maxEnemyHealth;
+        _enemyDefencebarImage.fillAmount = Mathf.Lerp(_enemyDefencebarImage.fillAmount, target, 5f * Time.deltaTime);
     }
 
     void HealthBarUpdate()

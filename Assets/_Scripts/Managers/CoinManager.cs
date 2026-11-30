@@ -25,6 +25,7 @@ public class CoinManager : MonoBehaviour
     {
         _coins += amount;
         OnChanged?.Invoke();
+        Debug.LogWarning(_coins);
     }
 
     public bool TrySpend(int amount)
@@ -34,5 +35,19 @@ public class CoinManager : MonoBehaviour
         _coins -= amount;
         OnChanged?.Invoke();
         return true;
+    }
+
+    public void RemoveCoins(int amount)
+    {
+        if(0 <=  _coins) return;
+        _coins -= amount;
+        OnChanged?.Invoke();
+        Debug.LogWarning(_coins);
+    }
+
+    public void ResetCoins()
+    {
+        _coins = 0;
+        OnChanged?.Invoke();
     }
 }

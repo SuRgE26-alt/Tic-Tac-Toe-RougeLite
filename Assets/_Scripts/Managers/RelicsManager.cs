@@ -64,6 +64,26 @@ public class RelicManager : MonoBehaviour
         }
     }
 
+    public List<RelicSO> RollShopStock(int count)
+    {
+        List<RelicSO> available = new List<RelicSO>();
+        foreach (RelicSO relic in _catalog)
+        {
+            if (relic != null && !Owns(relic) && !available.Contains(relic))
+                available.Add(relic);
+        }
+
+        List<RelicSO> stock = new List<RelicSO>();
+        while (stock.Count < count && available.Count > 0)
+        {
+            int index = Random.Range(0, available.Count);
+            stock.Add(available[index]);
+            available.RemoveAt(index);
+        }
+
+        return stock;
+    }
+
     void Apply(RelicSO relic, PlayerHealth player)
     {
         switch (relic._effect)
@@ -77,5 +97,11 @@ public class RelicManager : MonoBehaviour
         }
 
         Debug.Log($"Relic triggered: {relic._displayName}");
+    }
+
+    public void ResetRelics()
+    {
+        _owned.Clear();
+        OnChanged?.Invoke();
     }
 }
