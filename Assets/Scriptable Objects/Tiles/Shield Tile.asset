@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3dd8311de861b2d438958c4523cbae02, type: 3}
+  m_Name: Shield Tile
+  m_EditorClassIdentifier: Assembly-CSharp::TilesSO
+  _tileType: 1
+  _tileSprite: {fileID: 2389193319765324094, guid: 445f0e111efd5d94fa503c44debabfb8, type: 3}
+  _tileSpriteColor: {r: 0.28235295, g: 0.5529412, b: 0.8588236, a: 1}
+  _attackTileDamage: 10

@@ -4,11 +4,15 @@ using UnityEngine;
 public class EnemyDataSO : ScriptableObject
 {
     [Header("Difficulty Settings")]
-    [SerializeField, Range(1, 9)] public int _lookaheadDepth = 2;
-    [SerializeField, Range(0, 1)] public float _mistakeChance = 0.3f;
+    [Range(1, 9)] public int _lookaheadDepth = 2;
+    [Range(0, 1)] public float _mistakeChance = 0.3f;
 
     [Header("Enemy Powers")]
-    [SerializeField] public bool _hasPowers;
-    [SerializeField] public EnemyPowerSO[] _powerUps;
+    public bool _hasPowers;
+    public EnemyPowerSO[] _powerUps;
+
+    [Header("Rewards")]
+    [Min(0)] public int _coinReward = 10;
+    [Min(0)] public int _healReward = 15;
 
 }

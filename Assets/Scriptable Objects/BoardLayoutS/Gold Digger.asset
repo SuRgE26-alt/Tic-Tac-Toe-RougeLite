@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c8aaabda62d0244e938e9871273f802, type: 3}
+  m_Name: Gold Digger
+  m_EditorClassIdentifier: Assembly-CSharp::BoardLayoutSO
+  _displayImage: {fileID: -4320817496371143836, guid: 5ca266ef89a90464abf005101c37c860, type: 3}
+  _displayName: Gold Digger
+  _description: 'Tiles include
+
+    damage
+
+    shield
+
+    heal
+
+    gold'
+  _price: 40
+  _tiles:
+  - {fileID: 11400000, guid: 5010592f2aef808458c7acda3b1b1ebc, type: 2}
+  - {fileID: 11400000, guid: 5010592f2aef808458c7acda3b1b1ebc, type: 2}
+  - {fileID: 11400000, guid: 09e995975d2f7bc4eb5591708ad14cc2, type: 2}
+  - {fileID: 11400000, guid: 5010592f2aef808458c7acda3b1b1ebc, type: 2}
+  - {fileID: 11400000, guid: c0b4154b5cbd3514e8a69853cba33b10, type: 2}
+  - {fileID: 11400000, guid: c0b4154b5cbd3514e8a69853cba33b10, type: 2}
+  - {fileID: 11400000, guid: 09e995975d2f7bc4eb5591708ad14cc2, type: 2}
+  - {fileID: 11400000, guid: 09e995975d2f7bc4eb5591708ad14cc2, type: 2}
+  - {fileID: 11400000, guid: 8525601b8c5f1a74688264d6ffa99db4, type: 2}

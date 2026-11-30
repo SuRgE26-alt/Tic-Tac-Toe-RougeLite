@@ -1,0 +1,308 @@
+fileFormatVersion: 2
+guid: 189e8a3753d647a45a28ff1db6260d36
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2172012299387091119
+    second: disabled_0
+  - first:
+      213: -7686167387318773811
+    second: disabled_1
+  - first:
+      213: -7005787501805172709
+    second: disabled_2
+  - first:
+      213: 8134990785208274494
+    second: disabled_3
+  - first:
+      213: 5867734312893241076
+    second: disabled_4
+  - first:
+      213: -3262811668015218601
+    second: disabled_5
+  - first:
+      213: 7219469556553123204
+    second: disabled_6
+  - first:
+      213: -5914569636126270012
+    second: disabled_7
+  - first:
+      213: 2365930560397832189
+    second: disabled_8
+  - first:
+      213: -5353200226078366058
+    second: disabled_9
+  - first:
+      213: 52482813712527353
+    second: disabled_10
+  - first:
+      213: 1071246049500937821
+    second: disabled_11
+  - first:
+      213: 8738239967130571159
+    second: disabled_12
+  - first:
+      213: -2560879433660413048
+    second: disabled_13
+  - first:
+      213: 4359060128042219419
+    second: disabled_14
+  - first:
+      213: -3591814743197485043
+    second: disabled_15
+  - first:
+      213: 804085791646540503
+    second: disabled_16
+  - first:
+      213: 6646377507357684717
+    second: disabled_17
+  - first:
+      213: -9030718811490395626
+    second: disabled_18
+  - first:
+      213: -2390575070679173819
+    second: disabled_19
+  - first:
+      213: -821011108668270109
+    second: disabled_20
+  - first:
+      213: -450474584876438389
+    second: disabled_21
+  - first:
+      213: -5327026630310189905
+    second: disabled_22
+  - first:
+      213: 5778754343013314695
+    second: disabled_23
+  - first:
+      213: 7030770386523846674
+    second: disabled_24
+  - first:
+      213: 1700697973668324575
+    second: disabled_25
+  - first:
+      213: 6361904889654147835
+    second: disabled_26
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: disabled_0
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 177
+        width: 789
+        height: 788
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa83fb0bda9842e10800000000000000
+      internalID: 2172012299387091119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: disabled_1
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 42
+        width: 453
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc71caafb7f355590800000000000000
+      internalID: -7686167387318773811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 1b6151558ba5eb04397d095e45678b6b
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      disabled_0: 2172012299387091119
+      disabled_1: -7686167387318773811
+      disabled_10: 52482813712527353
+      disabled_11: 1071246049500937821
+      disabled_12: 8738239967130571159
+      disabled_13: -2560879433660413048
+      disabled_14: 4359060128042219419
+      disabled_15: -3591814743197485043
+      disabled_16: 804085791646540503
+      disabled_17: 6646377507357684717
+      disabled_18: -9030718811490395626
+      disabled_19: -2390575070679173819
+      disabled_2: -7005787501805172709
+      disabled_20: -821011108668270109
+      disabled_21: -450474584876438389
+      disabled_22: -5327026630310189905
+      disabled_23: 5778754343013314695
+      disabled_24: 7030770386523846674
+      disabled_25: 1700697973668324575
+      disabled_26: 6361904889654147835
+      disabled_3: 8134990785208274494
+      disabled_4: 5867734312893241076
+      disabled_5: -3262811668015218601
+      disabled_6: 7219469556553123204
+      disabled_7: -5914569636126270012
+      disabled_8: 2365930560397832189
+      disabled_9: -5353200226078366058
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

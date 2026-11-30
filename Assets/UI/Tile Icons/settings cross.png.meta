@@ -1,0 +1,312 @@
+fileFormatVersion: 2
+guid: 36c5397bf945ff140a10d8ceb8869a7c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5401909393868112451
+    second: settings cross_0
+  - first:
+      213: -7417839946574808696
+    second: settings cross_1
+  - first:
+      213: -4119688958491067598
+    second: settings cross_2
+  - first:
+      213: -2058181286574435685
+    second: settings cross_3
+  - first:
+      213: -2031920018483627310
+    second: settings cross_4
+  - first:
+      213: 7994172298695312770
+    second: settings cross_5
+  - first:
+      213: 6301799493512934926
+    second: settings cross_6
+  - first:
+      213: -1243698340626489797
+    second: settings cross_7
+  - first:
+      213: 4080860744048741085
+    second: settings cross_8
+  - first:
+      213: 5968210724776488623
+    second: settings cross_9
+  - first:
+      213: -2383422088392283451
+    second: settings cross_10
+  - first:
+      213: 5337575482912019723
+    second: settings cross_11
+  - first:
+      213: -8292969370328507115
+    second: settings cross_12
+  - first:
+      213: 8565840263015680474
+    second: settings cross_13
+  - first:
+      213: -6830155955773395787
+    second: settings cross_14
+  - first:
+      213: 4227452461850573142
+    second: settings cross_15
+  - first:
+      213: -6321490881060739123
+    second: settings cross_16
+  - first:
+      213: 3091593568203698220
+    second: settings cross_17
+  - first:
+      213: -3786260010165819626
+    second: settings cross_18
+  - first:
+      213: 46461760728249566
+    second: settings cross_19
+  - first:
+      213: -5643703483266237008
+    second: settings cross_20
+  - first:
+      213: -4408805440549318514
+    second: settings cross_21
+  - first:
+      213: -5303604816256017007
+    second: settings cross_22
+  - first:
+      213: -4315031787602738643
+    second: settings cross_23
+  - first:
+      213: -2297580523848747950
+    second: settings cross_24
+  - first:
+      213: 608579319188147315
+    second: settings cross_25
+  - first:
+      213: -6438647612825763257
+    second: settings cross_26
+  - first:
+      213: 700647937029230485
+    second: settings cross_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: settings cross_1
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 195
+        width: 751
+        height: 762
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 889b4b7bed98e0990800000000000000
+      internalID: -7417839946574808696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: settings cross_0
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 49
+        width: 431
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30cc873885d78ad44b14809719b38503
+      internalID: 5401909393868112451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 2acc80658dc612c499b892677807e157
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      settings cross_0: 5401909393868112451
+      settings cross_1: -7417839946574808696
+      settings cross_10: -2383422088392283451
+      settings cross_11: 5337575482912019723
+      settings cross_12: -8292969370328507115
+      settings cross_13: 8565840263015680474
+      settings cross_14: -6830155955773395787
+      settings cross_15: 4227452461850573142
+      settings cross_16: -6321490881060739123
+      settings cross_17: 3091593568203698220
+      settings cross_18: -3786260010165819626
+      settings cross_19: 46461760728249566
+      settings cross_2: -4119688958491067598
+      settings cross_20: -5643703483266237008
+      settings cross_21: -4408805440549318514
+      settings cross_22: -5303604816256017007
+      settings cross_23: -4315031787602738643
+      settings cross_24: -2297580523848747950
+      settings cross_25: 608579319188147315
+      settings cross_26: -6438647612825763257
+      settings cross_27: 700647937029230485
+      settings cross_3: -2058181286574435685
+      settings cross_4: -2031920018483627310
+      settings cross_5: 7994172298695312770
+      settings cross_6: 6301799493512934926
+      settings cross_7: -1243698340626489797
+      settings cross_8: 4080860744048741085
+      settings cross_9: 5968210724776488623
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
