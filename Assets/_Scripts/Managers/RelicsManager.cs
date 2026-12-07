@@ -3,6 +3,13 @@ using UnityEngine;
 
 public class RelicManager : MonoBehaviour
 {
+    [ContextMenu("Test: Grant random unowned relic")]
+    void TestGrant()
+    {
+        RelicSO relic = GrantRandomUnownedRelic();
+        Debug.Log(relic != null ? $"Granted {relic._displayName}" : "No unowned relics left.");
+    }
+
     public static RelicManager Instance { get; private set; }
 
     [SerializeField] private List<RelicSO> _catalog;
@@ -41,6 +48,23 @@ public class RelicManager : MonoBehaviour
         _owned.Add(relic);
         OnChanged?.Invoke();
         return true;
+    }
+
+    public RelicSO GrantRandomUnownedRelic()
+    {
+        List<RelicSO> pool = new List<RelicSO>();
+        foreach (RelicSO relic in _catalog)
+        {
+            if (relic != null && !Owns(relic) && !pool.Contains(relic))
+                pool.Add(relic);
+        }
+
+        if (pool.Count == 0) return null;
+
+        RelicSO pick = pool[Random.Range(0, pool.Count)];
+        _owned.Add(pick);
+        OnChanged?.Invoke();
+        return pick;
     }
 
     public void OnEncounterStart(PlayerHealth player)

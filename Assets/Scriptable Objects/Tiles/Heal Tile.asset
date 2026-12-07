@@ -16,3 +16,7 @@ MonoBehaviour:
   _tileSprite: {fileID: -5185649437945853404, guid: 7809a5c52e2323c409c56bf593893362, type: 3}
   _tileSpriteColor: {r: 0.33333334, g: 0.83921576, b: 0.34509805, a: 1}
   _attackTileDamage: 5
+  _coinAddition: 0
+  _displayName: Heal Tile
+  _description: Heals for 5 without buff
+  _price: 10

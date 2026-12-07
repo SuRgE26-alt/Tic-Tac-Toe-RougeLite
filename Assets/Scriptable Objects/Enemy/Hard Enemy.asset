@@ -19,3 +19,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 2aae59b3ca3d7b24f91485938b7635b6, type: 2}
   _coinReward: 40
   _healReward: 30
+  _canDropRelic: 1
+  _relicDropChance: 0.622

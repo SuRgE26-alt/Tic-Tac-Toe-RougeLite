@@ -15,4 +15,8 @@ public class EnemyDataSO : ScriptableObject
     [Min(0)] public int _coinReward = 10;
     [Min(0)] public int _healReward = 15;
 
+    [Header("Relic Drop")]
+    [SerializeField] public bool _canDropRelic;
+    [SerializeField, Range(0f, 1f)] public float _relicDropChance = 0.25f;
+
 }

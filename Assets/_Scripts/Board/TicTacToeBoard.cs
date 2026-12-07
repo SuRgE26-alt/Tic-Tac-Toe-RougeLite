@@ -146,17 +146,17 @@ public class TicTacToeBoard : MonoBehaviour
         return emptyCells;
     }
 
-    public void ApplyLayout(BoardLayoutSO layout)
+    public void ApplyLayout(TilesSO[] tiles)
     {
-        for (int i = 0; i < _gridButtons.Length && i < layout._tiles.Length; i++)
+        for (int i = 0; i < _gridButtons.Length && i < tiles.Length; i++)
         {
-            if (layout._tiles[i] == null)
+            if (tiles[i] == null)
             {
-                Debug.LogWarning($"{layout.name}: slot {i} has no tile, so cell {i} keeps its current one.");
+                Debug.LogWarning($"{name}: slot {i} has no tile, so cell {i} keeps its current one.");
                 continue;
             }
 
-            _gridButtons[i].SetTile(layout._tiles[i]);
+            _gridButtons[i].SetTile(tiles[i]);
         }
     }
 }

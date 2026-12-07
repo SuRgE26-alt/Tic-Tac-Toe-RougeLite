@@ -13,17 +13,20 @@ public class ShopManager : MonoBehaviour
     [SerializeField, Min(1)] private int _stockSize = 2;
     [SerializeField] private GameObject _soldOutText;
 
-    [Header("Layouts")]
-    [SerializeField] private LayoutCardShop _layoutCardPrefab;
-    [SerializeField] private Transform _layoutCardParent;
-    [SerializeField, Min(0)] private int _layoutStockSize = 1;
-    [SerializeField] private GameObject _layoutSoldOutText;
+    [Header("Tiles")]
+    [SerializeField] private TileCard _tileCardPrefab;
+    [SerializeField] private Transform _tileCardParent;
+    [SerializeField, Min(1)] private int _tileStockSize = 3;
+
+    [Header("Board maker")]
+    [SerializeField] private GameObject _boardMakerPanel;
+
+    private List<TilesSO> _tileStock = new List<TilesSO>();
+    private readonly List<TileCard> _tileCards = new List<TileCard>();
 
     private List<RelicSO> _stock;
     private readonly List<RelicCardShop> _cards = new List<RelicCardShop>();
 
-    private List<BoardLayoutSO> _layoutStock = new List<BoardLayoutSO>();
-    private readonly List<LayoutCardShop> _layoutCards = new List<LayoutCardShop>();
 
     void Start()
     {
@@ -46,26 +49,26 @@ public class ShopManager : MonoBehaviour
             _cards.Add(card);
         }
 
-        if (_soldOutText != null) _soldOutText.SetActive(_stock.Count == 0); 
+        if (_soldOutText != null) _soldOutText.SetActive(_stock.Count == 0);
 
-        //layout stuff
-        LayoutManager layouts = LayoutManager.Instance;
-        if (layouts != null)
+        TileInventory tiles = TileInventory.Instance;
+        if (tiles != null)
         {
-            _layoutStock = layouts.RollShopStock(_layoutStockSize);
+            _tileStock = tiles.RollShopStock(_tileStockSize);
 
-            foreach (BoardLayoutSO layout in _layoutStock)
+            foreach (TilesSO tile in _tileStock)
             {
-                BoardLayoutSO item = layout;
-                LayoutCardShop card = Instantiate(_layoutCardPrefab, _layoutCardParent);
-                card.Init(item, () => layouts.TryPurchase(item));
-                _layoutCards.Add(card);
+                TilesSO item = tile;
+                TileCard card = Instantiate(_tileCardPrefab, _tileCardParent);
+                card.Init(item, () => tiles.TryPurchase(item));
+                _tileCards.Add(card);
             }
 
-            layouts.OnChanged += Refresh;
+            tiles.OnChanged += Refresh;
         }
 
-        if (_layoutSoldOutText != null) _layoutSoldOutText.SetActive(_layoutStock.Count == 0); 
+        if (LayoutManager.Instance != null) LayoutManager.Instance.OnChanged += Refresh;
+        if (_boardMakerPanel != null) _boardMakerPanel.SetActive(false);
 
         relics.OnChanged += Refresh;
         coins.OnChanged += Refresh;
@@ -76,6 +79,7 @@ public class ShopManager : MonoBehaviour
     {
         if (RelicManager.Instance != null) RelicManager.Instance.OnChanged -= Refresh;
         if (CoinManager.Instance != null) CoinManager.Instance.OnChanged -= Refresh;
+        if (TileInventory.Instance != null) TileInventory.Instance.OnChanged -= Refresh;
         if (LayoutManager.Instance != null) LayoutManager.Instance.OnChanged -= Refresh;
     }
 
@@ -93,16 +97,23 @@ public class ShopManager : MonoBehaviour
             _cards[i].UpdateState(relics.Owns(relic), coins >= relic._price, relic);
         }
 
-        //layout
-        LayoutManager layoutManager = LayoutManager.Instance;
-        if (layoutManager != null)
+        TileInventory inventory = TileInventory.Instance;
+        if (inventory != null)
         {
-            for (int i = 0; i < _layoutCards.Count; i++)
-            {
-                BoardLayoutSO layout = _layoutStock[i];
-                _layoutCards[i].UpdateState(layoutManager.Owns(layout), coins >= layout._price, layout);
-            }
+            for (int i = 0; i < _tileCards.Count; i++)
+                _tileCards[i].UpdateState(inventory.GetOwned(_tileStock[i]), coins >= _tileStock[i]._price);
         }
+
+    }
+
+    public void OpenBoardMaker()
+    {
+        _boardMakerPanel.SetActive(true);
+    }
+
+    public void CloseBoardMaker()
+    {
+        _boardMakerPanel.SetActive(false);
     }
 
     public void ContinueToMap()

@@ -12,8 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3dd8311de861b2d438958c4523cbae02, type: 3}
   m_Name: Gold Tile
   m_EditorClassIdentifier: Assembly-CSharp::TilesSO
-  _tileType: 0
+  _tileType: 3
   _tileSprite: {fileID: -3338749442709606003, guid: 8aa0b69b10d009946b996435811ed18a, type: 3}
   _tileSpriteColor: {r: 0.9450981, g: 0.882353, b: 0.3529412, a: 1}
   _attackTileDamage: 0
   _coinAddition: 10
+  _displayName: Gold Tile
+  _description: Gives 10 gold without buff
+  _price: 10

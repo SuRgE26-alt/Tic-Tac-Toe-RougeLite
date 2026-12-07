@@ -23,4 +23,9 @@ public class TilesSO : ScriptableObject
     [Tooltip("Keep this 0 if the tile has no damage")]
     public float _attackTileDamage;
     public int _coinAddition;
+
+    [Header("Shop Details")]
+    public string _displayName;
+    [TextArea] public string _description;
+    [Min(0)] public int _price = 10;
 }

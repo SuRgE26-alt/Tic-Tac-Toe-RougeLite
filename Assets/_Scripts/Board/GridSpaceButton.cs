@@ -127,7 +127,7 @@ public class GridSpaceButton : MonoBehaviour
                 else
                     _gameController._enemyHealth.Heal(_tileProperty._attackTileDamage * multiplier);
                 break;
-            case TileType.Gold: //heal self
+            case TileType.Gold: //earn gold, take gold if enemy
                 Debug.Log($"{side} Heal tile activated!");
                 if (side == _gameController.GetPlayerSide())
                     CoinManager.Instance.AddCoins(_tileProperty._coinAddition * Convert.ToInt32(multiplier));

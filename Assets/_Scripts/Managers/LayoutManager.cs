@@ -3,16 +3,17 @@ using UnityEngine;
 
 public class LayoutManager : MonoBehaviour
 {
+    public const int MaxBoards = 9;
+
     public static LayoutManager Instance { get; private set; }
 
     [SerializeField] private BoardLayoutSO _defaultLayout;
-    [SerializeField] private List<BoardLayoutSO> _catalog;
-    [SerializeField] private BoardLayoutSO _testEquipped;      // testing only: starts the game with this layout
-    [SerializeField] private List<BoardLayoutSO> _testOwned;
+    [SerializeField] private List<BoardLayoutSO> _testBoards;     // testing only: extra boards added at startup
 
-    private readonly List<BoardLayoutSO> _owned = new List<BoardLayoutSO>();
+    private readonly List<TilesSO[]> _rotation = new List<TilesSO[]>();
 
-    public IReadOnlyList<BoardLayoutSO> Catalog => _catalog;
+    public int BoardCount => _rotation.Count;
+    public bool IsFull => _rotation.Count >= MaxBoards;
     public event System.Action OnChanged;
 
     void Awake()
@@ -25,58 +26,78 @@ public class LayoutManager : MonoBehaviour
 
         Instance = this;
         DontDestroyOnLoad(gameObject);
+
+        if (_defaultLayout == null)
+            Debug.LogError("LayoutManager: Default Layout is not assigned, so the boards will keep their scene tiles.", this);
+
         ResetToDefault();
 
-        foreach (BoardLayoutSO layout in _testOwned)
-            if (layout != null && !_owned.Contains(layout)) _owned.Add(layout);
+        foreach (BoardLayoutSO layout in _testBoards)
+            if (layout != null) AddBoard(layout._tiles);
     }
 
-    public bool Owns(BoardLayoutSO layout)
+    public TilesSO[] GetTilesForBoard(int boardIndex)
     {
-        return _owned.Contains(layout);
+        if (_rotation.Count == 0) return null;
+        return _rotation[boardIndex % _rotation.Count];
     }
 
-    public bool TryPurchase(BoardLayoutSO layout)
+    public TilesSO[] GetBoard(int index)
     {
-        if (layout == null || Owns(layout)) return false;
-        if (CoinManager.Instance == null || !CoinManager.Instance.TrySpend(layout._price)) return false;
+        return (index >= 0 && index < _rotation.Count) ? _rotation[index] : null;
+    }
 
-        _owned.Add(layout);
+    public bool ReplaceBoard(int index, TilesSO[] tiles)
+    {
+        if (index < 1 || index >= _rotation.Count || tiles == null || tiles.Length != 9) return false;
+
+        _rotation[index] = (TilesSO[])tiles.Clone();
         OnChanged?.Invoke();
         return true;
     }
 
+    public bool RemoveBoard(int index)
+    {
+        if (index < 1 || index >= _rotation.Count) return false;
+
+        _rotation.RemoveAt(index);
+        OnChanged?.Invoke();
+        return true;
+    }
+
+    public bool AddBoard(TilesSO[] tiles)
+    {
+        if (tiles == null || tiles.Length != 9 || IsFull) return false;
+
+        _rotation.Add((TilesSO[])tiles.Clone());
+        OnChanged?.Invoke();
+        return true;
+    }
+
+    public int CountTileInCustomBoards(TilesSO tile, int skipIndex = -1)
+    {
+        int count = 0;
+        for (int i = 1; i < _rotation.Count; i++)
+        {
+            if (i == skipIndex) continue;
+            foreach (TilesSO t in _rotation[i])
+                if (t == tile) count++;
+        }
+        return count;
+    }
+
     public void ResetToDefault()
     {
-        _owned.Clear();
-        if (_defaultLayout != null) _owned.Add(_defaultLayout);
+        _rotation.Clear();
+        if (_defaultLayout != null) _rotation.Add((TilesSO[])_defaultLayout._tiles.Clone());
 
         OnChanged?.Invoke();
     }
 
-    public BoardLayoutSO GetLayoutForBoard(int boardIndex)
+    [ContextMenu("Test: Add first test board")]
+    void TestAddBoard()
     {
-        if (_owned.Count == 0) return null;
-        return _owned[boardIndex % _owned.Count];
-    }
-
-    public List<BoardLayoutSO> RollShopStock(int count)
-    {
-        List<BoardLayoutSO> available = new List<BoardLayoutSO>();
-        foreach (BoardLayoutSO layout in _catalog)
-        {
-            if (layout != null && !Owns(layout) && !available.Contains(layout))
-                available.Add(layout);
-        }
-
-        List<BoardLayoutSO> stock = new List<BoardLayoutSO>();
-        while (stock.Count < count && available.Count > 0)
-        {
-            int index = Random.Range(0, available.Count);
-            stock.Add(available[index]);
-            available.RemoveAt(index);
-        }
-
-        return stock;
+        if (_testBoards.Count == 0 || _testBoards[0] == null) return;
+        Debug.Log($"Added: {AddBoard(_testBoards[0]._tiles)}, boards now: {BoardCount}");
     }
 }

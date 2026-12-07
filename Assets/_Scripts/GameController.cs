@@ -50,6 +50,12 @@ public class GameController : MonoBehaviour
     [SerializeField] private float _flipStartInterval = 0.07f; // starting swap speed, it slows down
     [SerializeField] private float _flipResultHold = 1f;       // how long the result stays up
 
+    [Header("Relic drop panel")]
+    [SerializeField] private GameObject _relicDropPanel;
+    [SerializeField] private Image _relicDropIcon;
+    [SerializeField] private TextMeshProUGUI _relicDropName;
+    [SerializeField] private TextMeshProUGUI _relicDropDescription;
+
     private bool _playerStartsFirst;
 
     [SerializeField] private float _aiThinkTime = 0.6f;
@@ -94,6 +100,7 @@ public class GameController : MonoBehaviour
     public Player _enemyPanel;
     public PlayerColor _activePlayerColor;
     public PlayerColor _inactivePlayerColor;
+    private RelicSO _droppedRelic;
 
     private EncounterResult _lastResult;
 
@@ -131,6 +138,7 @@ public class GameController : MonoBehaviour
         _rewardPanel.SetActive(false);
         _playerPanel._text.text = "";
         _enemyPanel._text.text = "";
+        _droppedRelic = null;
     }
 
     void Start()
@@ -144,8 +152,8 @@ public class GameController : MonoBehaviour
 
         for (int i = 0; i < _boards.Length; i++)
         {
-            BoardLayoutSO layout = LayoutManager.Instance.GetLayoutForBoard(i);
-            if (layout != null) _boards[i].ApplyLayout(layout);
+            TilesSO[] tiles = LayoutManager.Instance.GetTilesForBoard(i);
+            if (tiles != null) _boards[i].ApplyLayout(tiles);
         }
     }
 
@@ -464,6 +472,7 @@ public class GameController : MonoBehaviour
             _rewardPending = true;
             _coinChoiceText.text = $"{_enemyAi.CoinReward} coins";
             _healChoiceText.text = $"{_enemyAi.HealReward} HP";
+            TryDropRelic();
             _rewardPanel.SetActive(true);
         }
 
@@ -522,6 +531,7 @@ public class GameController : MonoBehaviour
         if (CoinManager.Instance != null) CoinManager.Instance.ResetCoins();
         if (RelicManager.Instance != null) RelicManager.Instance.ResetRelics();
         if (LayoutManager.Instance != null) LayoutManager.Instance.ResetToDefault();
+        if (TileInventory.Instance != null) TileInventory.Instance.ResetInventory();
     }
 
     public void RestartGame()
@@ -531,6 +541,7 @@ public class GameController : MonoBehaviour
         _deathPanel.SetActive(false);
         _boardsView.SnapToOverview();
         _seamLineOverlay.Clear();
+        _droppedRelic = null;
         if (_lastResult == EncounterResult.Lost) _playerHealth.ResetHealth();
         _enemyHealth.ResetHealth();
 
@@ -683,11 +694,49 @@ public class GameController : MonoBehaviour
         return found;
     }
 
+    #region Relic Related
+
+    void TryDropRelic()
+    {
+        _droppedRelic = null;
+
+        if (RelicManager.Instance == null || !_enemyAi.CanDropRelic) return;
+
+        float chance = _enemyAi.RelicDropChance;
+        if (chance <= 0f || Random.value > chance) return;
+
+        _droppedRelic = RelicManager.Instance.GrantRandomUnownedRelic();
+
+        Debug.Log(_droppedRelic != null
+            ? $"Relic dropped: {_droppedRelic._displayName}"
+            : "Relic drop rolled, but the player already owns every relic.");
+
+        ShowRelicDrop(_droppedRelic);
+    }
+
+    void ShowRelicDrop(RelicSO relic)
+    {
+        if (_relicDropPanel == null || relic == null) return;
+
+        _relicDropIcon.sprite = relic._icon;
+        _relicDropIcon.enabled = relic._icon != null;
+        _relicDropName.text = relic._displayName;
+        _relicDropDescription.text = relic._description;
+        _relicDropPanel.SetActive(true);
+    }
+
+    public void HideRelicDrop()
+    {
+        if (_relicDropPanel != null) _relicDropPanel.SetActive(false);
+    }
+
     void RelicBoardStart(bool playerMovesFirst)
     {
         if (RelicManager.Instance != null)
             RelicManager.Instance.OnBoardStart(playerMovesFirst, _playerHealth);
     }
+
+    #endregion
 
     public bool AddBlock(BlockTarget target, BlockMode mode, int cellCount, TileType tileType, int duration)
     {
