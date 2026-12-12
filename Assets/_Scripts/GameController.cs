@@ -34,10 +34,11 @@ public enum EncounterResult { Won, Lost, Draw }
 
 public class GameController : MonoBehaviour
 {
+    [Header ("Boards")]
     [SerializeField] private TicTacToeBoard[] _boards; //boards, 9 should be added
-    [SerializeField] private EnemyAi _enemyAi;
-    [SerializeField] private BoardsView _boardsView;
-    [SerializeField] private SeamLineOverlay _seamLineOverlay;
+    public TextMeshProUGUI[] _buttonList;
+
+    [Header("Reward Panel")]
     [SerializeField] private GameObject _rewardPanel;
     [SerializeField] private TextMeshProUGUI _coinChoiceText;
     [SerializeField] private TextMeshProUGUI _healChoiceText;
@@ -58,15 +59,29 @@ public class GameController : MonoBehaviour
 
     private bool _playerStartsFirst;
 
+    [Header("Enemy AI")]
+    [SerializeField] private EnemyAi _enemyAi;
     [SerializeField] private float _aiThinkTime = 0.6f;
-    [SerializeField] private float _castBeat = 0.5f;
-    [SerializeField] private string _shopSceneName = "Shop";
-    [SerializeField] private string _mapSceneName = "Map";
+    [SerializeField] private float _abilityCastTime = 0.5f;
 
-    [SerializeField] private float _finalMoveBeat = 0.6f;
+    [Header("Boss steal panel")]
+    [SerializeField] private GameObject _stealPanel;
+    [SerializeField] private Transform _stealRelicParent;
+    [SerializeField] private Relic _relicPrefab;
+    [SerializeField] private float _stealPanelHold = 2f;
+
+
+    [Header("SeamLine and Board Transition")]
+    [SerializeField] private SeamLineOverlay _seamLineOverlay;
+    [SerializeField] private BoardsView _boardsView;
+    [SerializeField] private float _waitAfterLastMove = 0.6f;
     [SerializeField] private float _seamRevealDelay = 0.5f;
     [SerializeField] private float _overviewHold = 2f;
     [SerializeField] private float _lineMultiplier = 2f;
+
+    [Header("Scene Names")]
+    [SerializeField] private string _shopSceneName = "Shop";
+    [SerializeField] private string _mapSceneName = "Map";
 
     private float _playerMultiplier = 1f;
     private float _enemyMultiplier = 1f;
@@ -74,8 +89,11 @@ public class GameController : MonoBehaviour
     private TextMeshProUGUI[] _allCells = new TextMeshProUGUI[81];
     private BoardResult[] _results = new BoardResult[9];
     private List<Block> _blocks = new List<Block>();
+    private List<RelicSO> _lastStolen = new List<RelicSO>();
+    private readonly List<GameObject> _stealChips = new List<GameObject>();
+    private readonly List<TileType> _playerOnlyTypes = new List<TileType>();
 
-    public TextMeshProUGUI[] _buttonList;
+    [Header("Public Variables")]
     public GameObject _resultPanel;
     public GameObject _deathPanel;
     public TextMeshProUGUI _resultText;
@@ -90,6 +108,7 @@ public class GameController : MonoBehaviour
     private bool _rewardPending;
     private bool _playerMultiplierActive;
     private bool _enemyMultiplierActive;
+    private int _lastCell = -1;
     private int _moveCount;
     private int _activeIndex;
 
@@ -136,6 +155,7 @@ public class GameController : MonoBehaviour
         _playerMove = true;
         _rewardPending = false;
         _rewardPanel.SetActive(false);
+        HideStealPanel();
         _playerPanel._text.text = "";
         _enemyPanel._text.text = "";
         _droppedRelic = null;
@@ -144,6 +164,7 @@ public class GameController : MonoBehaviour
     void Start()
     {
         ApplyLayoutRotation();
+        ReturnStolenFromBoss();
     }
 
     public void ApplyLayoutRotation()
@@ -170,7 +191,7 @@ public class GameController : MonoBehaviour
     {
         if(_enemyAi.TryCastpower())
         {
-            yield return new WaitForSeconds(_castBeat);
+            yield return new WaitForSeconds(_abilityCastTime);
         }
     }
 
@@ -197,6 +218,11 @@ public class GameController : MonoBehaviour
         StartCoroutine(CoinFlipRoutine());
     }
 
+    bool EnemyAlwaysFirst()
+    {
+        return RelicManager.Instance != null && RelicManager.Instance.HasPassive(RelicPassive.EnemyAlwaysFirst);
+    }
+
     void StartGame()
     {
         _gameOver = false;
@@ -204,10 +230,16 @@ public class GameController : MonoBehaviour
         _playerMove = _playerStartsFirst;
 
         _playerHealth.ResetDefense();
+        _playerHealth.ClearStrength();
         _enemyHealth.ResetDefense();
+        _enemyHealth.ClearStrength();
         ResetMultipliers();
+        ChoosePlayerOnlyTiles();
 
-        if (RelicManager.Instance != null) RelicManager.Instance.OnEncounterStart(_playerHealth);
+        if (RelicManager.Instance != null) RelicManager.Instance.ResetBattleLimits();
+        StealRelicsForBoss();
+        FireRelics(RelicTrigger.OnEncounterStart);
+        FireBossRelics(RelicTrigger.OnEncounterStart);
 
         _startInfo.SetActive(false);
         StartCoroutine(BeginBoardCoroutine());
@@ -216,8 +248,9 @@ public class GameController : MonoBehaviour
     IEnumerator BeginBoardCoroutine()
     {
         yield return _boardsView.ZoomToBoard(_activeIndex);
+        yield return ShowStolenCoroutine();
         yield return CastPowerCoroutine();
-        RelicBoardStart(_playerMove);
+        if (BoardStartRelics()) yield break;
 
         HighlightCurrentTurn();
         _boards[_activeIndex].Unlock();
@@ -235,13 +268,29 @@ public class GameController : MonoBehaviour
         return _aiSide;
     }
 
-    public void EndTurn()
+    public void EndTurn(int cellIndex)
     {
+        _lastCell = cellIndex;
+
         if(CheckHealthEnd()) return;
 
         _lastMoverWasPlayer = _playerMove;
 
-        if(_playerMove) TickBlocks();
+        if (_playerMove) _playerHealth.ClearStrength(); 
+        else _enemyHealth.ClearStrength();
+
+        if (_playerMove) TickBlocks();
+
+        if (_playerMove)
+        {
+            FireRelics(RelicTrigger.OnPlayerMove);
+            if (CheckHealthEnd()) return;
+        }
+        else
+        {
+            FireBossRelics(RelicTrigger.OnPlayerMove);
+            if (CheckHealthEnd()) return;
+        }
 
         TicTacToeBoard board = _boards[_activeIndex];
 
@@ -265,7 +314,7 @@ public class GameController : MonoBehaviour
     {
         _coinFlipPanel.SetActive(true);
 
-        string landed = Random.value < 0.5f ? "X" : "O";    // decided up front
+        string landed = EnemyAlwaysFirst() ? _aiSide : (Random.value < 0.5f ? "X" : "O");
         bool showX = Random.value < 0.5f;
         float elapsed = 0f;
         float interval = _flipStartInterval;
@@ -312,8 +361,9 @@ public class GameController : MonoBehaviour
         ClearBlocks();
         //Debug.Log($"Board {finishedIndex + 1} finished: {result}");
         OnBoardFinished?.Invoke(finishedIndex, result);
-
-        if(CheckHealthEnd()) return;
+        FireRelics(RelicTrigger.OnBoardEnd);
+        FireBossRelics(RelicTrigger.OnBoardEnd);
+        if (CheckHealthEnd()) return;
 
         List<int[]> seamLines = ScoreSeamLines(finishedIndex);
         StartCoroutine(BoardTransitionCoroutine(finishedIndex, seamLines));
@@ -343,7 +393,7 @@ public class GameController : MonoBehaviour
     {
         SetPlayerColorsInactive();
 
-        yield return new WaitForSeconds(_finalMoveBeat);
+        yield return new WaitForSeconds(_waitAfterLastMove);
         yield return _boardsView.ZoomToOverview();
 
         foreach (int[] line in seamLines)
@@ -353,6 +403,8 @@ public class GameController : MonoBehaviour
             //Debug.Log($"{owner} made a seam line: {line[0]}, {line[1]}, {line[2]}");
             OnSeamLineMade?.Invoke(owner, line);
             GrantMultiplier(owner == _playerSide);
+            if (owner == _playerSide) FireRelics(RelicTrigger.OnPlayerSeamLine);
+            else FireBossRelics(RelicTrigger.OnPlayerSeamLine); 
             if (CheckHealthEnd()) yield break;
             yield return new WaitForSeconds(_seamRevealDelay);
         }
@@ -374,8 +426,8 @@ public class GameController : MonoBehaviour
 
     void StartNextBoard()
     {
-        _playerMove = !_lastMoverWasPlayer;
-        RelicBoardStart(_playerMove);
+        _playerMove = EnemyAlwaysFirst() ? false : !_lastMoverWasPlayer;
+        if (BoardStartRelics()) return;
         HighlightCurrentTurn();
 
         if (!_playerMove)
@@ -403,6 +455,8 @@ public class GameController : MonoBehaviour
         oldPlayer._panel.color = _inactivePlayerColor._panelColor;
         oldPlayer._text.color = _inactivePlayerColor._textColor;
     }
+
+    #region Old Win Loose Code
 
     void GameOver(string winningPlayer)
     {
@@ -435,6 +489,8 @@ public class GameController : MonoBehaviour
         return false;
     }
 
+    #endregion
+
     void ChangeSides()
     {
         _playerMove = !_playerMove;
@@ -465,6 +521,10 @@ public class GameController : MonoBehaviour
         EncounterResult result = GetEncounterResult();
 
         _lastResult = result;
+
+        ReturnStolenFromBoss();
+        HideStealPanel();
+
         if (result == EncounterResult.Lost) ResetRun();
 
         if (result == EncounterResult.Won)
@@ -486,7 +546,9 @@ public class GameController : MonoBehaviour
             else if(r == BoardResult.Draw) draws++;
         }
 
-        string summary = $"{title}\nYou: {_playerHealth.CurrentHealth} HP \nEnemy: {_enemyHealth.CurrentHealth} HP";
+        string summary = $"{title}\nYou: {_playerHealth.CurrentHealth} HP   Enemy: {_enemyHealth.CurrentHealth} HP";
+        if (result != EncounterResult.Lost && _lastStolen.Count > 0)
+            summary += "\nRelics returned: " + string.Join(", ", _lastStolen.ConvertAll(r => r._displayName));
         SetResultText(summary);
         OnEncounterResult?.Invoke(result);
         OnEncounterOver?.Invoke();
@@ -539,11 +601,13 @@ public class GameController : MonoBehaviour
         StopAllCoroutines();
         _coinFlipPanel.SetActive(false);
         _deathPanel.SetActive(false);
+        HideStealPanel();
         _boardsView.SnapToOverview();
         _seamLineOverlay.Clear();
         _droppedRelic = null;
         if (_lastResult == EncounterResult.Lost) _playerHealth.ResetHealth();
         _enemyHealth.ResetHealth();
+        _playerOnlyTypes.Clear();
 
         _gameOver = false;
         _activeIndex = 0;
@@ -560,6 +624,8 @@ public class GameController : MonoBehaviour
             _boards[i].Lock();
         }
 
+        ReturnStolenFromBoss();
+        _lastStolen = new List<RelicSO>();
         ClearBlocks();
         ResetMultipliers();
         ApplyLayoutRotation();
@@ -590,6 +656,8 @@ public class GameController : MonoBehaviour
         _rewardPanel.SetActive(false);
     }
 
+    #region Reward Choices
+
     public void ChooseHeal()
     {
         if (!_rewardPending) return;
@@ -615,6 +683,8 @@ public class GameController : MonoBehaviour
 
     }
 
+    #endregion
+
     void ValidateBoards()
     {
         if(_boards.Length != 9)
@@ -631,67 +701,9 @@ public class GameController : MonoBehaviour
         }
     }
 
-    void TickBlocks()
+    public void DetonateBomb(int cellIndex)
     {
-        if (_blocks.Count == 0) return;
-
-        //Debug.Log($"Tick: {_blocks.Count} blocks before");
-
-        foreach (Block b in _blocks) b._movesLeft--;
-        _blocks.RemoveAll(b => b._movesLeft <= 0);
-        RefreshBoard();
-
-        //Debug.Log($"Tick: {_blocks.Count} blocks before");
-    }
-
-    bool BlockCovers(Block block, int cell)                  // only empty cells are ever covered
-    {
-        TicTacToeBoard board = _boards[_activeIndex];
-        if (board.GetCellText(cell).text != "") return false;
-        if (block._target == BlockTarget.RandomCells) return block._cells.Contains(cell);
-        return board.GetTileType(cell) == block._tileType;
-    }
-
-    public bool IsLocked(int cell) { return IsCoveredBy(BlockMode.Lock, cell); }
-    public bool IsNullified(int cell) { return IsCoveredBy(BlockMode.Nullify, cell); }
-
-    bool IsCoveredBy(BlockMode mode, int cell)
-    {
-        foreach (Block b in _blocks)
-            if (b._mode == mode && BlockCovers(b, cell)) return true;
-        return false;
-    }
-
-    bool PlayerHasPlayableCell()
-    {
-        TicTacToeBoard board = _boards[_activeIndex];
-        for (int i = 0; i < board.CellCount; i++)
-            if (board.GetCellText(i).text == "" && !IsLocked(i)) return true;
-        return false;
-    }
-
-    void RefreshBoard() { _boards[_activeIndex].Refresh(); }
-    void ClearBlocks() { _blocks.Clear(); foreach (TicTacToeBoard board in _boards) board.Refresh(); }
-
-    public bool TryGetBlockAt(int cell, out BlockMode mode, out int movesLeft)
-    {
-        mode = BlockMode.Lock;
-        movesLeft = 0;
-        bool found = false;
-
-        foreach (Block b in _blocks)
-        {
-            if (!BlockCovers(b, cell)) continue;
-
-            // if two blocks cover one cell, Lock wins over Nullify
-            if (!found || (b._mode == BlockMode.Lock && mode != BlockMode.Lock))
-            {
-                mode = b._mode;
-                movesLeft = b._movesLeft;
-                found = true;
-            }
-        }
-        return found;
+        _boards[_activeIndex].ClearCellsAround(cellIndex);
     }
 
     #region Relic Related
@@ -730,13 +742,174 @@ public class GameController : MonoBehaviour
         if (_relicDropPanel != null) _relicDropPanel.SetActive(false);
     }
 
-    void RelicBoardStart(bool playerMovesFirst)
+    void StealRelicsForBoss()
     {
-        if (RelicManager.Instance != null)
-            RelicManager.Instance.OnBoardStart(playerMovesFirst, _playerHealth);
+        _lastStolen = new List<RelicSO>();
+
+        if (RelicManager.Instance == null || !_enemyAi.StealsRelics) return;
+
+        _lastStolen = RelicManager.Instance.StealRelics(_enemyAi.StealCount);
+
+        if (_lastStolen.Count > 0)
+            Debug.Log("Boss stole: " + string.Join(", ", _lastStolen.ConvertAll(r => r._displayName)));
+    }
+
+    void ReturnStolenFromBoss()
+    {
+        if (RelicManager.Instance == null) return;
+
+        List<RelicSO> returned = RelicManager.Instance.ReturnStolenRelics();
+        if (returned.Count > 0)
+            Debug.Log("Relics returned: " + string.Join(", ", returned.ConvertAll(r => r._displayName)));
+    }
+
+    IEnumerator ShowStolenCoroutine()
+    {
+        if (_stealPanel == null || _lastStolen.Count == 0) yield break;
+
+        foreach (GameObject chip in _stealChips) Destroy(chip);
+        _stealChips.Clear();
+
+        foreach (RelicSO relic in _lastStolen)
+        {
+            Relic chip = Instantiate(_relicPrefab, _stealRelicParent);
+            chip.Init(relic);
+            _stealChips.Add(chip.gameObject);
+        }
+
+        _stealPanel.SetActive(true);
+        yield return new WaitForSeconds(_stealPanelHold);
+        _stealPanel.SetActive(false);
+    }
+
+    void HideStealPanel()
+    {
+        if (_stealPanel != null) _stealPanel.SetActive(false);
+    }
+
+    void FireRelics(RelicTrigger trigger)
+    {
+        if (RelicManager.Instance == null) return;
+        RelicManager.Instance.Fire(trigger, BuildRelicContext());
+    }
+
+    bool BoardStartRelics()
+    {
+        if (RelicManager.Instance == null) return false;
+
+        RelicManager.Instance.ResetBoardLimits();
+        FireRelics(RelicTrigger.OnBoardStart);
+        FireBossRelics(RelicTrigger.OnBoardStart);
+        return CheckHealthEnd();
+    }
+
+    RelicContext BuildRelicContext(bool forBoss = false)
+    {
+        BoardResult current = _results[_activeIndex];
+        BoardResult previous = _activeIndex > 0 ? _results[_activeIndex - 1] : BoardResult.Unfinished;
+
+        return new RelicContext
+        {
+            _player = forBoss ? (IFighter)_enemyHealth : (IFighter)_playerHealth,
+            _enemy = forBoss ? (IFighter)_playerHealth : (IFighter)_enemyHealth,
+            _playerMovesFirst = forBoss ? !_playerMove : _playerMove,
+            _playerSide = forBoss ? _aiSide : _playerSide,
+            _enemySide = forBoss ? _playerSide : _aiSide,
+            _board = GetBoardState(),
+            _boardResult = forBoss ? Mirror(current) : current,
+            _previousResult = forBoss ? Mirror(previous) : previous,
+            _lastCell = _lastCell,
+            _boostMultiplier = forBoss ? (System.Action<float>)BoostEnemyMultiplier : (System.Action<float>)BoostPlayerMultiplier
+        };
+    }
+
+    //helpers
+    BoardResult Mirror(BoardResult result)
+    {
+        if (result == BoardResult.PlayerWon) return BoardResult.EnemyWon;
+        if (result == BoardResult.EnemyWon) return BoardResult.PlayerWon;
+        return result;
+    }
+
+    void BoostEnemyMultiplier(float amount)
+    {
+        if (!_enemyMultiplierActive) return;
+
+        _enemyMultiplier += amount;
+        UpdateMultiplierUI();
+    }
+
+    void FireBossRelics(RelicTrigger trigger)
+    {
+        if (RelicManager.Instance == null || RelicManager.Instance.Stolen.Count == 0) return;
+        RelicManager.Instance.Fire(trigger, BuildRelicContext(true), true);
     }
 
     #endregion
+
+    #region Block Effects (Elite Enemies)
+
+    void TickBlocks()
+    {
+        if (_blocks.Count == 0) return;
+
+        //Debug.Log($"Tick: {_blocks.Count} blocks before");
+
+        foreach (Block b in _blocks) b._movesLeft--;
+        _blocks.RemoveAll(b => b._movesLeft <= 0);
+        RefreshBoard();
+
+        //Debug.Log($"Tick: {_blocks.Count} blocks before");
+    }
+
+    bool BlockCovers(Block block, int cell)                  // only empty cells are ever covered
+    {
+        TicTacToeBoard board = _boards[_activeIndex];
+        if (board.GetCellText(cell).text != "") return false;
+        if (block._target == BlockTarget.RandomCells) return block._cells.Contains(cell);
+        return board.GetTileType(cell) == block._tileType;
+    }
+
+    public bool IsLocked(int cell) { return IsCoveredBy(BlockMode.Lock, cell); }
+    public bool IsNullified(int cell) { return IsCoveredBy(BlockMode.Nullify, cell); }
+    void RefreshBoard() { _boards[_activeIndex].Refresh(); }
+    void ClearBlocks() { _blocks.Clear(); foreach (TicTacToeBoard board in _boards) board.Refresh(); }
+
+    bool IsCoveredBy(BlockMode mode, int cell)
+    {
+        foreach (Block b in _blocks)
+            if (b._mode == mode && BlockCovers(b, cell)) return true;
+        return false;
+    }
+
+    bool PlayerHasPlayableCell()
+    {
+        TicTacToeBoard board = _boards[_activeIndex];
+        for (int i = 0; i < board.CellCount; i++)
+            if (board.GetCellText(i).text == "" && !IsLocked(i)) return true;
+        return false;
+    }
+
+    public bool TryGetBlockAt(int cell, out BlockMode mode, out int movesLeft)
+    {
+        mode = BlockMode.Lock;
+        movesLeft = 0;
+        bool found = false;
+
+        foreach (Block b in _blocks)
+        {
+            if (!BlockCovers(b, cell)) continue;
+
+            // if two blocks cover one cell, Lock wins over Nullify
+            if (!found || (b._mode == BlockMode.Lock && mode != BlockMode.Lock))
+            {
+                mode = b._mode;
+                movesLeft = b._movesLeft;
+                found = true;
+            }
+        }
+        return found;
+    }
 
     public bool AddBlock(BlockTarget target, BlockMode mode, int cellCount, TileType tileType, int duration)
     {
@@ -785,6 +958,8 @@ public class GameController : MonoBehaviour
         return AddBlock(power._target, power._mode, power._cellCount, power._tileType, power._duration);
     }
 
+    #endregion
+
     #region Multiplier Effects
 
     void GrantMultiplier(bool toPlayer)
@@ -816,6 +991,14 @@ public class GameController : MonoBehaviour
         return value;
     }
 
+    void BoostPlayerMultiplier(float amount)
+    {
+        if (!_playerMultiplierActive) return;
+
+        _playerMultiplier += amount;
+        UpdateMultiplierUI();
+    }
+
     void ResetMultipliers()
     {
         _playerMultiplierActive = false;
@@ -833,6 +1016,31 @@ public class GameController : MonoBehaviour
     {
         if (panel._multiplierImage != null) panel._multiplierImage.SetActive(active);
     }
+
+    void ChoosePlayerOnlyTiles()
+    {
+        _playerOnlyTypes.Clear();
+
+        if (RelicManager.Instance == null || !RelicManager.Instance.HasPassive(RelicPassive.PlayerOnlyTile)) return;
+
+        List<TileType> pool = new List<TileType> { TileType.Attack, TileType.Shield, TileType.Heal };
+        int count = Random.value < 0.5f ? 1 : 2;
+
+        for (int i = 0; i < count; i++)
+        {
+            int index = Random.Range(0, pool.Count);
+            _playerOnlyTypes.Add(pool[index]);
+            pool.RemoveAt(index);
+        }
+
+        Debug.Log("That's Mine: player-only tiles are " + string.Join(", ", _playerOnlyTypes));
+    }
+
+    public bool IsPlayerOnlyTile(TileType type)
+    {
+        return _playerOnlyTypes.Contains(type);
+    }
+
 
     #endregion
 
@@ -854,7 +1062,6 @@ public class GameController : MonoBehaviour
             _buttonList[i].GetComponentInParent<Button>().interactable = toggle;
         }
     }
-
 
     void LockAllBoards()
     {

@@ -308,8 +308,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.0000019073486, y: 0.000002861023}
-  m_SizeDelta: {x: 171.9978, y: 192.3126}
+  m_AnchoredPosition: {x: -0.000024796, y: -0.000030518}
+  m_SizeDelta: {x: 174.7368, y: 185.8162}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3647326461372351855
 CanvasRenderer:
@@ -332,16 +332,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.62657917, g: 0.060662966, b: 0, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -3753825769889500098, guid: 03e0535b51c33854bbad00de7539f61e, type: 3}
+  m_Sprite: {fileID: 5191736808810009692, guid: cc5ca2aee3bdd2c4287771cedefe5663, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1

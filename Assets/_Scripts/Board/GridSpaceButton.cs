@@ -1,3 +1,4 @@
+using Map;
 using System;
 using TMPro;
 using Unity.VisualScripting;
@@ -88,56 +89,72 @@ public class GridSpaceButton : MonoBehaviour
 
     public void ClaimSpace(string side)
     {
-        bool nullified = side == _gameController.GetPlayerSide() && _gameController.IsNullified(_cellIndex);
+        bool isPlayer = side == _gameController.GetPlayerSide();
+        bool nullified = isPlayer && _gameController.IsNullified(_cellIndex);
+        bool playerOnly = !isPlayer && _gameController.IsPlayerOnlyTile(CurrentTile);
 
         _buttonText.text = side;
         _button.interactable = false;
 
         if (nullified) Debug.Log($"{side}: tile effect has been nullified on cell {_cellIndex}");
-
+        else if (playerOnly) Debug.Log($"{side}: {CurrentTile} tiles are player-only, so no effect.");
         else
             ActivteTile(side);
-        _gameController.EndTurn();
+
+        _gameController.EndTurn(_cellIndex);
     }
 
     void ActivteTile(string side)
     {
-        float multiplier = (_tileProperty._tileType == TileType.None) ? 1f : _gameController.ConsumeMultiplier(side);
+        bool isPlayer = side == _gameController.GetPlayerSide();
+
+        float multiplier = (_tileProperty._tileType == TileType.None || _tileProperty._tileType == TileType.Bomb) ? 1f : _gameController.ConsumeMultiplier(side);
+        float strength = isPlayer ? _gameController._playerHealth.Strength : _gameController._enemyHealth.Strength;
 
         switch (_tileProperty._tileType)
         {
-            case TileType.Damage: //give damage opponent
-                Debug.Log($"{side} Damage tile activated!");
-                if(side == _gameController.GetPlayerSide())
-                    _gameController._enemyHealth.TakeDamage(_tileProperty._attackTileDamage * multiplier);
-                else
-                    _gameController._playerHealth.TakeDamage(_tileProperty._attackTileDamage * multiplier);
+            case TileType.Attack: //give damage opponent
+                //Debug.Log($"{side} Attack tile activated!");
+                float damage = EffectAmount(_tileProperty._attackTileDamage, multiplier, strength);
+                SoundFXManager._instance.PlaySoundFXClip(_tileProperty._tileSoundFX, transform, 1f);
+                if (isPlayer) _gameController._enemyHealth.TakeDamage(damage);
+                else _gameController._playerHealth.TakeDamage(damage);
                 break;
             case TileType.Shield: //add sheild to self
-                Debug.Log($"{side} Shield tile activated!");
-                if (side == _gameController.GetPlayerSide())
-                    _gameController._playerHealth.AddDefense(_tileProperty._attackTileDamage * multiplier);
-                else
-                    _gameController._enemyHealth.AddDefense(_tileProperty._attackTileDamage * multiplier);
+                //Debug.Log($"{side} Shield tile activated!");
+                float defence = EffectAmount(_tileProperty._shieldAmount, multiplier, strength);
+                SoundFXManager._instance.PlaySoundFXClip(_tileProperty._tileSoundFX, transform, 1f);
+                if (isPlayer) _gameController._playerHealth.AddDefense(defence);
+                else _gameController._enemyHealth.AddDefense(defence);
                 break;
             case TileType.Heal: //heal self
-                Debug.Log($"{side} Heal tile activated!");
-                if (side == _gameController.GetPlayerSide())
-                    _gameController._playerHealth.Heal(_tileProperty._attackTileDamage * multiplier);
-                else
-                    _gameController._enemyHealth.Heal(_tileProperty._attackTileDamage * multiplier);
+                //Debug.Log($"{side} Heal tile activated!");
+                float healAmount = EffectAmount(_tileProperty._healAmount, multiplier, strength);
+                SoundFXManager._instance.PlaySoundFXClip(_tileProperty._tileSoundFX, transform, 1f);
+                if (isPlayer) _gameController._playerHealth.Heal(healAmount);
+                else _gameController._enemyHealth.Heal(healAmount);
                 break;
             case TileType.Gold: //earn gold, take gold if enemy
-                Debug.Log($"{side} Heal tile activated!");
-                if (side == _gameController.GetPlayerSide())
-                    CoinManager.Instance.AddCoins(_tileProperty._coinAddition * Convert.ToInt32(multiplier));
-                else
-                    CoinManager.Instance.RemoveCoins(_tileProperty._coinAddition * Convert.ToInt32(multiplier));
+                //Debug.Log($"{side} Gold tile activated!");
+                float goldAmount = EffectAmount(_tileProperty._coinAddition, multiplier, strength);
+                SoundFXManager._instance.PlaySoundFXClip(_tileProperty._tileSoundFX, transform, 1f);
+                if (isPlayer) CoinManager.Instance.AddCoins(Convert.ToInt32(goldAmount));
+                else CoinManager.Instance.RemoveCoins(Convert.ToInt32(goldAmount));
+                break;
+            case TileType.Bomb:
+                //Debug.Log($"{side} Bomb tile activated!");
+                SoundFXManager._instance.PlaySoundFXClip(_tileProperty._tileSoundFX, transform, 1f);
+                _gameController.DetonateBomb(_cellIndex);
                 break;
             case TileType.None:
                 //Debug.Log($"{side} No special effect.");
                 break;
         }
+    }
+
+    float EffectAmount(float baseAmount, float multiplier, float strength)
+    {
+        return (baseAmount + strength) * multiplier;
     }
 
     public void SetGameControllerRef(GameController controller)

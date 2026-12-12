@@ -84,6 +84,12 @@ public class TileInventory : MonoBehaviour
         OnChanged?.Invoke();
     }
 
+    public static bool CanPlaceAt(TilesSO tile, int slot)
+    {
+        if (tile == null || tile._tileType != TileType.Bomb) return true;
+        return slot == 0 || slot == 2 || slot == 6 || slot == 8;
+    }
+
     public List<TilesSO> GetOwnedTiles()
     {
         List<TilesSO> list = new List<TilesSO>();

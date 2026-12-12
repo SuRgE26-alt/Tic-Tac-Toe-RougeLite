@@ -15,8 +15,11 @@ MonoBehaviour:
   _tileType: 3
   _tileSprite: {fileID: -3338749442709606003, guid: 8aa0b69b10d009946b996435811ed18a, type: 3}
   _tileSpriteColor: {r: 0.9450981, g: 0.882353, b: 0.3529412, a: 1}
+  _tileSoundFX: {fileID: 8300000, guid: 8fbe7fa77e4a04346b6c47c3d85390bb, type: 3}
   _attackTileDamage: 0
   _coinAddition: 10
+  _shieldAmount: 0
+  _healAmount: 0
   _displayName: Gold Tile
   _description: Gives 10 gold without buff
   _price: 10

@@ -101,6 +101,12 @@ public class BoardMaker : MonoBehaviour
             return;
         }
 
+        if (!TileInventory.CanPlaceAt(_selectedTile, index))
+        {
+            _messageText.text = "Bomb tiles can only go in corners.";
+            return;
+        }
+
         if (_working[index] == _selectedTile) return;
         if (Available(_selectedTile) <= 0) return;
 
@@ -131,6 +137,7 @@ public class BoardMaker : MonoBehaviour
             TilesSO tile = _working[i];
             _slots[i]._icon.sprite = tile != null ? tile._tileSprite : null;
             _slots[i]._icon.enabled = tile != null && tile._tileSprite != null;
+            _slots[i]._button.interactable = _selectedTile == null || TileInventory.CanPlaceAt(_selectedTile, i);
         }
 
         foreach (PaletteEntry entry in _entries)

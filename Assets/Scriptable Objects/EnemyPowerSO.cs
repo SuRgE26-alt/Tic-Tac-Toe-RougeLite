@@ -7,7 +7,7 @@ public class EnemyPowerSO : ScriptableObject
 
     [SerializeField] public BlockMode _mode = BlockMode.Lock;
 
-    [SerializeField] public TileType _tileType = TileType.Damage;
+    [SerializeField] public TileType _tileType = TileType.Attack;
 
     [SerializeField] public int _cellCount = 1;
 

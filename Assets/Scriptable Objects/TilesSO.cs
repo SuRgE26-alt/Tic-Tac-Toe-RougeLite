@@ -6,10 +6,11 @@ using System;
 
 public enum TileType
 {
-    Damage,
+    Attack,
     Shield,
     Heal,
     Gold,
+    Bomb,
     None
 }
 
@@ -20,9 +21,12 @@ public class TilesSO : ScriptableObject
     public TileType _tileType;
     public Sprite _tileSprite;
     public Color _tileSpriteColor;
+    public AudioClip _tileSoundFX;
     [Tooltip("Keep this 0 if the tile has no damage")]
-    public float _attackTileDamage;
-    public int _coinAddition;
+    [Min(0)] public float _attackTileDamage;
+    [Min(0)] public int _coinAddition;
+    [Min(0)] public int _shieldAmount = 5;
+    [Min(0)] public int _healAmount = 5;
 
     [Header("Shop Details")]
     public string _displayName;

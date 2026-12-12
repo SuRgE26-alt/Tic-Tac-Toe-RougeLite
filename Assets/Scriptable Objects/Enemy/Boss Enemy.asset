@@ -16,6 +16,10 @@ MonoBehaviour:
   _mistakeChance: 0.1
   _hasPowers: 1
   _powerUps:
-  - {fileID: 11400000, guid: 3bbeffe0cf3dbb64a95621e05c9a1310, type: 2}
-  _coinReward: 50
+  - {fileID: 11400000, guid: a73d7944fd26c574587890674092b6d2, type: 2}
+  _stealsRelics: 1
+  _stealCount: 1
+  _coinReward: 70
   _healReward: 40
+  _canDropRelic: 1
+  _relicDropChance: 1

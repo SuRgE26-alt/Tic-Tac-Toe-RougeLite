@@ -51,6 +51,9 @@ public class LayoutManager : MonoBehaviour
     {
         if (index < 1 || index >= _rotation.Count || tiles == null || tiles.Length != 9) return false;
 
+        for (int i = 0; i < tiles.Length; i++)
+            if (!TileInventory.CanPlaceAt(tiles[i], i)) return false;
+
         _rotation[index] = (TilesSO[])tiles.Clone();
         OnChanged?.Invoke();
         return true;
@@ -68,6 +71,9 @@ public class LayoutManager : MonoBehaviour
     public bool AddBoard(TilesSO[] tiles)
     {
         if (tiles == null || tiles.Length != 9 || IsFull) return false;
+
+        for (int i = 0; i < tiles.Length; i++)
+            if (!TileInventory.CanPlaceAt(tiles[i], i)) return false;
 
         _rotation.Add((TilesSO[])tiles.Clone());
         OnChanged?.Invoke();

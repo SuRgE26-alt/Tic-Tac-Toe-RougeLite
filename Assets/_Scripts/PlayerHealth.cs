@@ -3,14 +3,17 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class PlayerHealth : MonoBehaviour
+public class PlayerHealth : MonoBehaviour, IFighter
 {
     [SerializeField] private float _maxPlayerHealth = 100f;
     [SerializeField] private float _defence;
     [SerializeField] private Image _playerHealthbarImage;
     [SerializeField] private Image _defencebarImage;
+    [SerializeField] private float _strength;
+
     private float _currentPlayerHealth;
     public float Defence => _defence;
+    public float Strength => _strength;
     public float CurrentHealth => _currentPlayerHealth;
 
     GameController _gameController;
@@ -30,12 +33,21 @@ public class PlayerHealth : MonoBehaviour
     {
         if (amount <= 0) return;
         _defence += amount;
-        Debug.Log($"Defense +{amount}, now {_defence}");
+        //Debug.Log($"Defense +{amount}, now {_defence}");
     }
-
     public void ResetDefense()
     {
         _defence = 0;
+    }
+
+    public void AddStrength(float amount)
+    {
+        if (amount > 0f) _strength += amount;
+    }
+
+    public void ClearStrength()
+    {
+        _strength = 0f;
     }
 
     public void ResetHealth()
@@ -67,12 +79,12 @@ public class PlayerHealth : MonoBehaviour
         if (amount <= 0) return;
         _currentPlayerHealth = Mathf.Min(_currentPlayerHealth + amount, _maxPlayerHealth);
         PlayerProgress.SaveHealth(_currentPlayerHealth);
-        Debug.Log($"Healed {amount}, now {_currentPlayerHealth}/{_maxPlayerHealth}");
+        //Debug.Log($"Healed {amount}, now {_currentPlayerHealth}/{_maxPlayerHealth}");
     }
 
     private void Die()
     {
-        Debug.Log("Player has died.");
+        //Debug.Log("Player has died.");
     }
 
     void DefenceBarUpdate()

@@ -14,5 +14,9 @@ public class BoardLayoutSO : ScriptableObject
     private void OnValidate()
     {
         if (_tiles == null || _tiles.Length != 9) System.Array.Resize(ref _tiles, 9);
+
+        for (int i = 0; i < _tiles.Length; i++)
+            if (!TileInventory.CanPlaceAt(_tiles[i], i))
+                Debug.LogWarning($"{name}: slot {i} holds a Bomb tile, which is only allowed in corners.", this);
     }
 }

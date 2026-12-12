@@ -12,6 +12,8 @@ public class EnemyAi : MonoBehaviour
     public int HealReward => _enemyData != null ? _enemyData._healReward : 0;
     public bool CanDropRelic => _enemyData != null && _enemyData._canDropRelic;
     public float RelicDropChance => _enemyData != null ? _enemyData._relicDropChance : 0f;
+    public bool StealsRelics => _enemyData != null && _enemyData._stealsRelics;
+    public int StealCount => _enemyData != null ? _enemyData._stealCount : 0;
 
     public void MakeMove()
     {

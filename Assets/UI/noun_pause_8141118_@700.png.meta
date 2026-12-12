@@ -1,0 +1,332 @@
+fileFormatVersion: 2
+guid: 4d45930cd7b3784408cb3a882c9451f2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5605106031353639262
+    second: noun_pause_8141118_@700_0
+  - first:
+      213: 849210763611579222
+    second: noun_pause_8141118_@700_1
+  - first:
+      213: 4618969139431478322
+    second: noun_pause_8141118_@700_2
+  - first:
+      213: -3013369646566933759
+    second: noun_pause_8141118_@700_3
+  - first:
+      213: 400264847438638411
+    second: noun_pause_8141118_@700_4
+  - first:
+      213: 1080203728231531888
+    second: noun_pause_8141118_@700_5
+  - first:
+      213: 235876456022194763
+    second: noun_pause_8141118_@700_6
+  - first:
+      213: 7508365734389975603
+    second: noun_pause_8141118_@700_7
+  - first:
+      213: 7586695860583978139
+    second: noun_pause_8141118_@700_8
+  - first:
+      213: 9136644004131489919
+    second: noun_pause_8141118_@700_9
+  - first:
+      213: -4969907004275565800
+    second: noun_pause_8141118_@700_10
+  - first:
+      213: -6051230355954340916
+    second: noun_pause_8141118_@700_11
+  - first:
+      213: -6414055189368321940
+    second: noun_pause_8141118_@700_12
+  - first:
+      213: 4224067544822672968
+    second: noun_pause_8141118_@700_13
+  - first:
+      213: -1458368706429804117
+    second: noun_pause_8141118_@700_14
+  - first:
+      213: -2132685237784148705
+    second: noun_pause_8141118_@700_15
+  - first:
+      213: 3669718737616443781
+    second: noun_pause_8141118_@700_16
+  - first:
+      213: -7774441998013323628
+    second: noun_pause_8141118_@700_17
+  - first:
+      213: 1313625048611151982
+    second: noun_pause_8141118_@700_18
+  - first:
+      213: -990633934268017895
+    second: noun_pause_8141118_@700_19
+  - first:
+      213: -6262456617075486502
+    second: noun_pause_8141118_@700_20
+  - first:
+      213: 3409023961515351487
+    second: noun_pause_8141118_@700_21
+  - first:
+      213: -4311892766120727321
+    second: noun_pause_8141118_@700_22
+  - first:
+      213: 1564886931917921268
+    second: noun_pause_8141118_@700_23
+  - first:
+      213: -8467804221249521441
+    second: noun_pause_8141118_@700_24
+  - first:
+      213: -4729082753267234293
+    second: noun_pause_8141118_@700_25
+  - first:
+      213: -5172942840554899801
+    second: noun_pause_8141118_@700_26
+  - first:
+      213: 5051689074989334925
+    second: noun_pause_8141118_@700_27
+  - first:
+      213: 5203178370799034629
+    second: noun_pause_8141118_@700_28
+  - first:
+      213: -5994066854778799728
+    second: noun_pause_8141118_@700_29
+  - first:
+      213: -7394658530248415242
+    second: noun_pause_8141118_@700_30
+  - first:
+      213: -4748556766547079574
+    second: noun_pause_8141118_@700_31
+  - first:
+      213: -6447675492857249756
+    second: noun_pause_8141118_@700_32
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: noun_pause_8141118_@700_0
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 183
+        width: 376
+        height: 434
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ae44c8f2c9a632b0800000000000000
+      internalID: -5605106031353639262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: noun_pause_8141118_@700_2
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 32
+        width: 291
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2341e40c5ffd91040800000000000000
+      internalID: 4618969139431478322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5f4cef322be441f448afe2184d8cb850
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      noun_pause_8141118_@700_0: -5605106031353639262
+      noun_pause_8141118_@700_1: 849210763611579222
+      noun_pause_8141118_@700_10: -4969907004275565800
+      noun_pause_8141118_@700_11: -6051230355954340916
+      noun_pause_8141118_@700_12: -6414055189368321940
+      noun_pause_8141118_@700_13: 4224067544822672968
+      noun_pause_8141118_@700_14: -1458368706429804117
+      noun_pause_8141118_@700_15: -2132685237784148705
+      noun_pause_8141118_@700_16: 3669718737616443781
+      noun_pause_8141118_@700_17: -7774441998013323628
+      noun_pause_8141118_@700_18: 1313625048611151982
+      noun_pause_8141118_@700_19: -990633934268017895
+      noun_pause_8141118_@700_2: 4618969139431478322
+      noun_pause_8141118_@700_20: -6262456617075486502
+      noun_pause_8141118_@700_21: 3409023961515351487
+      noun_pause_8141118_@700_22: -4311892766120727321
+      noun_pause_8141118_@700_23: 1564886931917921268
+      noun_pause_8141118_@700_24: -8467804221249521441
+      noun_pause_8141118_@700_25: -4729082753267234293
+      noun_pause_8141118_@700_26: -5172942840554899801
+      noun_pause_8141118_@700_27: 5051689074989334925
+      noun_pause_8141118_@700_28: 5203178370799034629
+      noun_pause_8141118_@700_29: -5994066854778799728
+      noun_pause_8141118_@700_3: -3013369646566933759
+      noun_pause_8141118_@700_30: -7394658530248415242
+      noun_pause_8141118_@700_31: -4748556766547079574
+      noun_pause_8141118_@700_32: -6447675492857249756
+      noun_pause_8141118_@700_4: 400264847438638411
+      noun_pause_8141118_@700_5: 1080203728231531888
+      noun_pause_8141118_@700_6: 235876456022194763
+      noun_pause_8141118_@700_7: 7508365734389975603
+      noun_pause_8141118_@700_8: 7586695860583978139
+      noun_pause_8141118_@700_9: 9136644004131489919
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
