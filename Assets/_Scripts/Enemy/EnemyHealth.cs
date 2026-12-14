@@ -2,15 +2,17 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-public class EnemyHealth : MonoBehaviour
+public class EnemyHealth : MonoBehaviour, IFighter
 {
     [SerializeField] private float _maxEnemyHealth;
     [SerializeField] private float _defence;
+    [SerializeField] private float _strength;
     [SerializeField] private Image _enemyHealthbarImage;
     [SerializeField] private Image _enemyDefencebarImage;
     private float _currentEnemyHealth;
     public float Defence => _defence;
     public float CurrentHealth => _currentEnemyHealth;
+    public float Strength => _strength;
 
     void Start()
     {
@@ -27,12 +29,22 @@ public class EnemyHealth : MonoBehaviour
     {
         if (amount <= 0) return;
         _defence += amount;
-        Debug.Log($"Defense +{amount}, now {_defence}");
+        //Debug.Log($"Defense +{amount}, now {_defence}");
     }
 
     public void ResetDefense()
     {
         _defence = 0;
+    }
+
+    public void AddStrength(float amount)
+    {
+        if (amount > 0f) _strength += amount;
+    }
+
+    public void ClearStrength()
+    {
+        _strength = 0f;
     }
 
     public void ResetHealth()
@@ -48,7 +60,6 @@ public class EnemyHealth : MonoBehaviour
 
         if (damage <= 0) return;
 
-
         _currentEnemyHealth -= damage;
 
         if (_currentEnemyHealth <= 0)
@@ -61,7 +72,7 @@ public class EnemyHealth : MonoBehaviour
     {
         if (amount <= 0) return;
         _currentEnemyHealth = Mathf.Min(_currentEnemyHealth + amount, _maxEnemyHealth);
-        Debug.Log($"Healed {amount}, now {_currentEnemyHealth}/{_maxEnemyHealth}");
+        //Debug.Log($"Healed {amount}, now {_currentEnemyHealth}/{_maxEnemyHealth}");
     }
 
     void DefenceBarUpdate()
@@ -78,7 +89,7 @@ public class EnemyHealth : MonoBehaviour
 
     void Die()
     {
-        Debug.Log("Enemy has died.");
+        //Debug.Log("Enemy has died.");
         //SceneManager.LoadScene("Map");
     }
 }

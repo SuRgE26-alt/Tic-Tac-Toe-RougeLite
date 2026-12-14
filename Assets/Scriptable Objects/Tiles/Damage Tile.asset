@@ -15,4 +15,11 @@ MonoBehaviour:
   _tileType: 0
   _tileSprite: {fileID: -3753825769889500098, guid: 03e0535b51c33854bbad00de7539f61e, type: 3}
   _tileSpriteColor: {r: 0.76470596, g: 0.20392159, b: 0.20392159, a: 1}
+  _tileSoundFX: {fileID: 6418180475301049370, guid: 820a10234f22b0543b38416a2f4ff880, type: 2}
   _attackTileDamage: 10
+  _coinAddition: 0
+  _shieldAmount: 0
+  _healAmount: 0
+  _displayName: Damage Tile
+  _description: Deals 10 damage without buff
+  _price: 10

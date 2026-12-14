@@ -11,8 +11,19 @@ public class EnemyDataSO : ScriptableObject
     public bool _hasPowers;
     public EnemyPowerSO[] _powerUps;
 
+    [Header("Relic Steal")]
+    [SerializeField] public bool _stealsRelics;
+    [SerializeField, Min(1)] public int _stealCount = 2;
+
     [Header("Rewards")]
     [Min(0)] public int _coinReward = 10;
     [Min(0)] public int _healReward = 15;
+
+    [Header("Relic Drop")]
+    [SerializeField] public bool _canDropRelic;
+    [SerializeField, Range(0f, 1f)] public float _relicDropChance = 0.25f;
+
+    [Header("Boss")]
+    [SerializeField] public bool _isFinalBoss;
 
 }

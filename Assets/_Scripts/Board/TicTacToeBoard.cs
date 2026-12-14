@@ -146,17 +146,41 @@ public class TicTacToeBoard : MonoBehaviour
         return emptyCells;
     }
 
-    public void ApplyLayout(BoardLayoutSO layout)
+    public void ApplyLayout(TilesSO[] tiles)
     {
-        for (int i = 0; i < _gridButtons.Length && i < layout._tiles.Length; i++)
+        for (int i = 0; i < _gridButtons.Length && i < tiles.Length; i++)
         {
-            if (layout._tiles[i] == null)
+            if (tiles[i] == null)
             {
-                Debug.LogWarning($"{layout.name}: slot {i} has no tile, so cell {i} keeps its current one.");
+                Debug.LogWarning($"{name}: slot {i} has no tile, so cell {i} keeps its current one.");
                 continue;
             }
 
-            _gridButtons[i].SetTile(layout._tiles[i]);
+            _gridButtons[i].SetTile(tiles[i]);
         }
     }
+
+    public void ClearCellsAround(int index)
+    {
+        int row = index / 3;
+        int col = index % 3;
+
+        for (int dr = -1; dr <= 1; dr++)
+        {
+            for (int dc = -1; dc <= 1; dc++)
+            {
+                if (dr == 0 && dc == 0) continue;
+                // orthogonal only: also add  if (dr != 0 && dc != 0) continue;
+
+                int r = row + dr;
+                int c = col + dc;
+                if (r < 0 || r > 2 || c < 0 || c > 2) continue;
+
+                _cellTexts[r * 3 + c].text = "";
+            }
+        }
+
+        Refresh();
+    }
+
 }

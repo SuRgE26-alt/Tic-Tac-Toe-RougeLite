@@ -1,11 +1,15 @@
-﻿using System.Linq;
+﻿using Newtonsoft.Json;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
-using Newtonsoft.Json;
 
 namespace Map
 {
     public class MapManager : MonoBehaviour
     {
+        [Tooltip("Act 1, Act 2, ... in order. If empty, 'config' is used.")]
+        public List<MapConfig> acts;
+
         public MapConfig config;
         public MapView view;
 
@@ -15,18 +19,20 @@ namespace Map
         {
             if (PlayerPrefs.HasKey("Map"))
             {
-                string mapJson = PlayerPrefs.GetString("Map");
-                Map map = JsonConvert.DeserializeObject<Map>(mapJson);
-                // using this instead of .Contains()
-                if (map.path.Any(p => p.Equals(map.GetBossNode().point)))
+                Map map = JsonConvert.DeserializeObject<Map>(PlayerPrefs.GetString("Map"));
+
+                if (!view.allMapConfigs.Any(c => c != null && c.name == map.configName))
                 {
-                    // payer has already reached the boss, generate a new map
+                    Debug.LogWarning($"Saved map uses config '{map.configName}', which is not in MapView's All Map Configs. Generating a new map.");
                     GenerateNewMap();
+                }
+                else if (map.path.Any(p => p.Equals(map.GetBossNode().point)))
+                {
+                    GenerateNewMap(NextActConfig(map.configName));    // the boss was reached: start the next act
                 }
                 else
                 {
                     CurrentMap = map;
-                    // player has not reached the boss yet, load the current map
                     view.ShowMap(map);
                 }
             }
@@ -38,10 +44,23 @@ namespace Map
 
         public void GenerateNewMap()
         {
-            Map map = MapGenerator.GetMap(config);
+            GenerateNewMap(acts != null && acts.Count > 0 ? acts[0] : config);
+        }
+
+        public void GenerateNewMap(MapConfig actConfig)
+        {
+            Map map = MapGenerator.GetMap(actConfig);
             CurrentMap = map;
             Debug.Log(map.ToJson());
             view.ShowMap(map);
+        }
+
+        MapConfig NextActConfig(string finishedConfigName)
+        {
+            if (acts == null || acts.Count == 0) return config;
+
+            int index = acts.FindIndex(c => c != null && c.name == finishedConfigName);
+            return acts[(index + 1) % acts.Count];
         }
 
         public void SaveMap()

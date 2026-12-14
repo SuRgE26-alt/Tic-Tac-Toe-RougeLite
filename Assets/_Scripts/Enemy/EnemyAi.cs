@@ -10,6 +10,11 @@ public class EnemyAi : MonoBehaviour
 
     public int CoinReward => _enemyData != null ? _enemyData._coinReward : 0;
     public int HealReward => _enemyData != null ? _enemyData._healReward : 0;
+    public bool CanDropRelic => _enemyData != null && _enemyData._canDropRelic;
+    public float RelicDropChance => _enemyData != null ? _enemyData._relicDropChance : 0f;
+    public bool StealsRelics => _enemyData != null && _enemyData._stealsRelics;
+    public int StealCount => _enemyData != null ? _enemyData._stealCount : 0;
+    public bool IsFinalBoss => _enemyData != null && _enemyData._isFinalBoss;
 
     public void MakeMove()
     {
@@ -36,14 +41,6 @@ public class EnemyAi : MonoBehaviour
         }
 
         _gameController.ClaimCell(chosenCell, aiSide);
-
-        //int value = Random.Range(0, _gameController._buttonList.Length);
-        //var space = _gameController._buttonList[value].GetComponentInParent<GridSpaceButton>();
-
-        //if ((space._isFree))
-        //{
-        //    space.ClaimSpace(_gameController.GetAISide());
-        //}
     }
 
     private int PickBestCell(string[] board, List<int> freeCells, string aiSide, string playerSide)

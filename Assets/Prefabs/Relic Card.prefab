@@ -65,7 +65,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -3319338819442472883, guid: 440fa0fbe1626f74fbba90c0ed6bd27b, type: 3}
+  m_Sprite: {fileID: 8438369320727771389, guid: e2bd92c127cd8344fa06bd92689d30c0, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -111,8 +111,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: -52.4897, y: -14.3099}
-  m_SizeDelta: {x: 225.3132, y: 157.8527}
+  m_AnchoredPosition: {x: -52.4897, y: -10.9127}
+  m_SizeDelta: {x: 225.3132, y: 164.6471}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &893092911121813642
 CanvasRenderer:
@@ -142,7 +142,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 424938564302832732, guid: 01e979a3de2d0b24b87ce4bddff9b131, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -480,8 +480,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -21}
-  m_SizeDelta: {x: 200, y: 50}
+  m_AnchoredPosition: {x: -0.33, y: -21}
+  m_SizeDelta: {x: 246.862, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4322738786655919343
 CanvasRenderer:
@@ -511,7 +511,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Defence
+  m_text: sweet patience
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: e35618f9f66be0246adc61aab1ccb25f, type: 2}
   m_sharedMaterial: {fileID: -145033910608614978, guid: e35618f9f66be0246adc61aab1ccb25f, type: 2}
@@ -538,8 +538,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 28.8
+  m_fontSizeBase: 28.8
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -617,7 +617,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0.0011568, y: -20.854584}
+  m_AnchoredPosition: {x: 0.0011568, y: -25.2}
   m_SizeDelta: {x: 225.31, y: 41.7092}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6460112710594322634
@@ -754,8 +754,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -12.879}
-  m_SizeDelta: {x: 0, y: -25.758}
+  m_AnchoredPosition: {x: 0, y: -18.1292}
+  m_SizeDelta: {x: 0, y: -36.2585}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1870126994472100889
 CanvasRenderer:
@@ -785,7 +785,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Add defence on start '
+  m_text: Deals 2 damage at the start of every board  for every board won before
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: e35618f9f66be0246adc61aab1ccb25f, type: 2}
   m_sharedMaterial: {fileID: -145033910608614978, guid: e35618f9f66be0246adc61aab1ccb25f, type: 2}
@@ -825,7 +825,7 @@ MonoBehaviour:
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 11.21
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0

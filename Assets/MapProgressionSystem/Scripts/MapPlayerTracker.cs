@@ -73,7 +73,8 @@ namespace Map
                     SceneManager.LoadScene("NormalEnemy");
                     break;
                 case NodeType.EliteEnemy:
-                    SceneManager.LoadScene("EliteEnemy");
+                    int rand = UnityEngine.Random.Range(0, 3);
+                    SceneManager.LoadScene($"EliteEnemy{rand}");
                     break;
                 case NodeType.RestSite:
                     
@@ -85,7 +86,7 @@ namespace Map
                     SceneManager.LoadScene("ShopScene");
                     break;
                 case NodeType.Boss:
-                    SceneManager.LoadScene("BossEnemy");
+                    SceneManager.LoadScene("Boss 1 (Winston)");
                     break;
                 case NodeType.Mystery:
                     
