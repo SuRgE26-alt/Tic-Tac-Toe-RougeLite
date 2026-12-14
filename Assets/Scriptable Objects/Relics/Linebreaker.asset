@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Linebreaker
   m_EditorClassIdentifier: Assembly-CSharp::RelicSO
   _displayName: Linebreaker
-  _description: 
-  _icon: {fileID: 21300000, guid: ca98aa70f80ca3c46989e4a2c13ab780, type: 3}
+  _description: If you inturupt a enemy sequence get 4 defence
+  _icon: {fileID: 21300000, guid: 30bf0ff50621e8742a2852426ad23f29, type: 3}
   _price: 20
   _limit: 1
   _passive: 0

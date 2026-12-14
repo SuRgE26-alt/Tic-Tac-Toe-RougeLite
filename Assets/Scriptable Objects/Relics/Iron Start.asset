@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Iron Start
   m_EditorClassIdentifier: Assembly-CSharp::RelicSO
   _displayName: Iron Start
-  _description: 
-  _icon: {fileID: 21300000, guid: 3d87ba54d8c79f84aa6c6ce4b3848b0a, type: 3}
+  _description: Gives 10 shield if you play first
+  _icon: {fileID: 8438369320727771389, guid: e2bd92c127cd8344fa06bd92689d30c0, type: 3}
   _price: 20
   _limit: 0
   _passive: 0

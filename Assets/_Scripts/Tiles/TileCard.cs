@@ -26,7 +26,7 @@ public class TileCard : MonoBehaviour
 
     public void UpdateState(int owned, bool canAfford)
     {
-        _priceText.text = owned > 0 ? $"{owned} owned" : "Not owned";
+        _ownedText.text = owned > 0 ? $"{owned} owned" : "Not owned";
         _buyButton.interactable = canAfford;
     }
 }

@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.Audio;
+using System.Collections;
 
 public class SoundFXManager : MonoBehaviour
 {
@@ -18,13 +20,13 @@ public class SoundFXManager : MonoBehaviour
         }
     }
 
-    public void PlaySoundFXClip(AudioClip audioclip, Transform spawnTransform, float volume)
+    public void PlaySoundFXClip(AudioResource audioclip, Transform spawnTransform, float volume)
     {
         //spawn in gameObject
         AudioSource audioSource = Instantiate(_soundFXObject, spawnTransform.position, Quaternion.identity);
 
         //assign audioClip
-        audioSource.clip = audioclip;
+        audioSource.resource = audioclip;
 
         //assign volume
         audioSource.volume = volume;
@@ -32,11 +34,14 @@ public class SoundFXManager : MonoBehaviour
         //play sound
         audioSource.Play();
 
-        //get length of audioClip
-        float clipLength = audioSource.clip.length;
+        StartCoroutine(DestroyAfterSound(audioSource));
+    }
 
-        //destroy gameObject after clip length
-        Destroy(audioSource.gameObject, clipLength);
+    private IEnumerator DestroyAfterSound(AudioSource audioSource)
+    {
+        yield return new WaitWhile(() => audioSource.isPlaying);
+
+        Destroy(audioSource.gameObject);
     }
 
     public void PlayRandomSoundFXClip(AudioClip[] audioclip, Transform spawnTransform, float volume)
@@ -57,9 +62,13 @@ public class SoundFXManager : MonoBehaviour
         audioSource.Play();
 
         //get length of audioClip
-        float clipLength = audioSource.clip.length;
+        StartCoroutine(DestroyAfterRandomSound(audioSource));
+    }
 
-        //destroy gameObject after clip length
-        Destroy(audioSource.gameObject, clipLength);
+    private IEnumerator DestroyAfterRandomSound(AudioSource audioSource)
+    {
+        yield return new WaitWhile(() => audioSource.isPlaying);
+
+        Destroy(audioSource.gameObject);
     }
 }

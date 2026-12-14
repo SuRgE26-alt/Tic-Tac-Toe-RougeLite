@@ -16,5 +16,9 @@ MonoBehaviour:
   _mistakeChance: 0.3
   _hasPowers: 0
   _powerUps: []
+  _stealsRelics: 0
+  _stealCount: 2
   _coinReward: 10
-  _healReward: 15
+  _healReward: 10
+  _canDropRelic: 0
+  _relicDropChance: 0.25

@@ -65,7 +65,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Gives 10 shield if you play first
+  m_text: Deals 2 damage at the start of every board  for every board won before
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: e35618f9f66be0246adc61aab1ccb25f, type: 2}
   m_sharedMaterial: {fileID: -145033910608614978, guid: e35618f9f66be0246adc61aab1ccb25f, type: 2}
@@ -92,8 +92,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 20
-  m_fontSizeBase: 20
+  m_fontSize: 17
+  m_fontSizeBase: 17
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -202,7 +202,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -3319338819442472883, guid: 440fa0fbe1626f74fbba90c0ed6bd27b, type: 3}
+  m_Sprite: {fileID: 8438369320727771389, guid: e2bd92c127cd8344fa06bd92689d30c0, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -476,8 +476,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: -69, y: -141}
-  m_SizeDelta: {x: 225.31, y: 41.709198}
+  m_AnchoredPosition: {x: -59, y: -151.4}
+  m_SizeDelta: {x: 194.21, y: 56.99}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6460112710594322634
 CanvasRenderer:
@@ -507,7 +507,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Shield
+  m_text: Iron Start
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 392a0ebd8bfc8934db031f80b8a390a4, type: 2}
   m_sharedMaterial: {fileID: -2684328739415135780, guid: 392a0ebd8bfc8934db031f80b8a390a4, type: 2}
@@ -547,7 +547,7 @@ MonoBehaviour:
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
-  m_lineSpacing: 0
+  m_lineSpacing: 41.6
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0

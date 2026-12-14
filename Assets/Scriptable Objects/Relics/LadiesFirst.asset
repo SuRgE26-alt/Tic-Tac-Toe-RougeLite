@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RelicSO
   _displayName: Ladies First
   _description: Always lets the enemy go first
-  _icon: {fileID: 0}
-  _price: 20
+  _icon: {fileID: 21300000, guid: dfd86beca6f2203408f1c351de1b138f, type: 3}
+  _price: 25
   _limit: 0
   _passive: 1
   _trigger: 1

@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: CornerStone
   m_EditorClassIdentifier: Assembly-CSharp::RelicSO
   _displayName: Corner Stone
-  _description: 
-  _icon: {fileID: 21300000, guid: 71cc6a123601cfb4a900b8fbc771374f, type: 3}
-  _price: 20
+  _description: Deals 5 damage if you hold opposite corner in a board
+  _icon: {fileID: 4655001382087271712, guid: 0e68a0e5de95a5547814e60595ff7a31, type: 3}
+  _price: 35
   _limit: 1
   _passive: 0
   _trigger: 3

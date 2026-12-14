@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class ShopManager : MonoBehaviour
 {
@@ -20,6 +21,14 @@ public class ShopManager : MonoBehaviour
 
     [Header("Board maker")]
     [SerializeField] private GameObject _boardMakerPanel;
+
+    [Header("Heal")]
+    [SerializeField] private Button _healButton;
+    [SerializeField] private TextMeshProUGUI _healText;
+    [SerializeField, Min(1)] private int _healAmount = 20;
+    [SerializeField, Min(0)] private int _healPrice = 15;
+
+    private bool _healBought;
 
     private List<TilesSO> _tileStock = new List<TilesSO>();
     private readonly List<TileCard> _tileCards = new List<TileCard>();
@@ -75,6 +84,16 @@ public class ShopManager : MonoBehaviour
         Refresh();
     }
 
+    public void BuyHeal()
+    {
+        if (_healBought || PlayerProgress.IsFullHealth) return;
+        if (CoinManager.Instance == null || !CoinManager.Instance.TrySpend(_healPrice)) return;
+
+        PlayerProgress.Heal(_healAmount);
+        _healBought = true;
+        Refresh();
+    }
+
     void OnDestroy()
     {
         if (RelicManager.Instance != null) RelicManager.Instance.OnChanged -= Refresh;
@@ -102,6 +121,13 @@ public class ShopManager : MonoBehaviour
         {
             for (int i = 0; i < _tileCards.Count; i++)
                 _tileCards[i].UpdateState(inventory.GetOwned(_tileStock[i]), coins >= _tileStock[i]._price);
+        }
+
+        if (_healButton != null)
+        {
+            bool full = PlayerProgress.IsFullHealth;
+            _healButton.interactable = !_healBought && !full && coins >= _healPrice;
+            _healText.text = _healBought ? "Healed" : full ? "Full health" : $"Heal {_healAmount} HP ({_healPrice})";
         }
 
     }

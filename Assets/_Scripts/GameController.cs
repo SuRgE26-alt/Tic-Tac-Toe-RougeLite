@@ -34,6 +34,10 @@ public enum EncounterResult { Won, Lost, Draw }
 
 public class GameController : MonoBehaviour
 {
+    [Header("Victory")]
+    [SerializeField] private GameObject _victoryPanel;
+    [SerializeField] private string _mainMenuSceneName = "MainMenu";
+
     [Header ("Boards")]
     [SerializeField] private TicTacToeBoard[] _boards; //boards, 9 should be added
     public TextMeshProUGUI[] _buttonList;
@@ -523,6 +527,17 @@ public class GameController : MonoBehaviour
         _lastResult = result;
 
         ReturnStolenFromBoss();
+
+        if (result == EncounterResult.Won && _enemyAi.IsFinalBoss)
+        {
+            ResetRun();
+            _victoryPanel.SetActive(true);
+
+            OnEncounterResult?.Invoke(result);
+            OnEncounterOver?.Invoke();
+            return;
+        }
+
         HideStealPanel();
 
         if (result == EncounterResult.Lost) ResetRun();
@@ -557,6 +572,11 @@ public class GameController : MonoBehaviour
     public void Quit()
     {
         Application.Quit();
+    }
+
+    public void ReturnToMainMenu()
+    {
+        SceneManager.LoadScene(_mainMenuSceneName);
     }
 
     EncounterResult GetEncounterResult()

@@ -21,6 +21,7 @@ public class PlayerHealth : MonoBehaviour, IFighter
     void Start()
     {
         _currentPlayerHealth = PlayerProgress.HasHealth ? PlayerProgress.Health : _maxPlayerHealth;
+        PlayerProgress.SetMaxHealth((int)_maxPlayerHealth);
     }
 
     void Update()

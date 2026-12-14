@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Aftershock
   m_EditorClassIdentifier: Assembly-CSharp::RelicSO
   _displayName: Aftershock
-  _description: 
-  _icon: {fileID: 21300000, guid: 1b089476ac82da14b989f88f8bc03739, type: 3}
-  _price: 20
+  _description: Deals 2 damage at the start of every board  for every board won before
+  _icon: {fileID: -1718173821238934909, guid: 5cfd4e9b4187d4d41860e81221186217, type: 3}
+  _price: 30
   _limit: 0
   _passive: 0
   _trigger: 1

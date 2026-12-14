@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using System.Collections.Generic;
 using System;
+using UnityEngine.Audio;
 
 public enum TileType
 {
@@ -21,7 +22,7 @@ public class TilesSO : ScriptableObject
     public TileType _tileType;
     public Sprite _tileSprite;
     public Color _tileSpriteColor;
-    public AudioClip _tileSoundFX;
+    public AudioResource _tileSoundFX;
     [Tooltip("Keep this 0 if the tile has no damage")]
     [Min(0)] public float _attackTileDamage;
     [Min(0)] public int _coinAddition;

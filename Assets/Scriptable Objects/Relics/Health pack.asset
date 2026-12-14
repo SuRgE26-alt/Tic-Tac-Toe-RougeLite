@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: Health pack
   m_EditorClassIdentifier: Assembly-CSharp::RelicSO
   _displayName: Health Pack
-  _description: Heals Player at the start of the encounter
-  _icon: {fileID: 21300000, guid: e96be44b3ff26924e9b88ddaf039b596, type: 3}
+  _description: Gives 10 heal at the start of each encounter
+  _icon: {fileID: 21300000, guid: 126b642e27ca64f468040fd408cead8c, type: 3}
   _price: 20
+  _limit: 0
+  _passive: 0
   _trigger: 0
   _condition: 0
   _effect: 1

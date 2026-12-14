@@ -23,4 +23,7 @@ public class EnemyDataSO : ScriptableObject
     [SerializeField] public bool _canDropRelic;
     [SerializeField, Range(0f, 1f)] public float _relicDropChance = 0.25f;
 
+    [Header("Boss")]
+    [SerializeField] public bool _isFinalBoss;
+
 }

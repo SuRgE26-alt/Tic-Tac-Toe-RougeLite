@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Foresight
   m_EditorClassIdentifier: Assembly-CSharp::RelicSO
   _displayName: Foresight
-  _description: 
-  _icon: {fileID: 0}
-  _price: 20
+  _description: you first cross board sequence grants 3x multiplier instead of 2x
+  _icon: {fileID: 5443090420992644740, guid: b12d53cacc3760f4bbdba83fc9aec386, type: 3}
+  _price: 40
   _limit: 2
   _passive: 0
   _trigger: 4

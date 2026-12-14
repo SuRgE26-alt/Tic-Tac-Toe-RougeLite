@@ -9,8 +9,6 @@ public class EnemyHealth : MonoBehaviour, IFighter
     [SerializeField] private float _strength;
     [SerializeField] private Image _enemyHealthbarImage;
     [SerializeField] private Image _enemyDefencebarImage;
-    [SerializeField] private AudioClip[] _enemyHitClips;
-    [SerializeField] private AudioClip _enemyHitWithShieldSound;
     private float _currentEnemyHealth;
     public float Defence => _defence;
     public float CurrentHealth => _currentEnemyHealth;
@@ -62,7 +60,6 @@ public class EnemyHealth : MonoBehaviour, IFighter
 
         if (damage <= 0) return;
 
-        SoundFXManager._instance.PlayRandomSoundFXClip(_enemyHitClips, transform, 1f);
         _currentEnemyHealth -= damage;
 
         if (_currentEnemyHealth <= 0)

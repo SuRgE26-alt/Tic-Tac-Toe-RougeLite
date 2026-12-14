@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: That'sMine
   m_EditorClassIdentifier: Assembly-CSharp::RelicSO
   _displayName: That's Mine
-  _description: 2 random tiles only you will be able to use
-  _icon: {fileID: 0}
-  _price: 20
+  _description: get 2 tiles only you will be able to use
+  _icon: {fileID: 21300000, guid: 8642b9d9802b094439e5e99f9f0ffef7, type: 3}
+  _price: 40
   _limit: 0
   _passive: 2
   _trigger: 1
